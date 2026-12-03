@@ -1,0 +1,315 @@
+/* ==========================================================
+   SER — Puedes ser lo que sueñas ser
+   Hoja de estilos principal
+   ========================================================== */
+
+/* ---------- 1. Variables de marca ---------- */
+:root {
+  --negro: #0E0E10;
+  --negro-2: #16161A;
+  --negro-3: #222228;
+  --borde: #27272A;
+  --borde-fuerte: #3F3F46;
+  --gris-claro: #F4F4F5;
+  --gris: #D4D4D8;
+  --gris-medio: #A1A1AA;
+  --rojo: #D12A22;        /* botones y fondos rojos (texto blanco encima) */
+  --rojo-claro: #FF5A4E;  /* texto rojo sobre fondo negro */
+
+  --fuente-titulos: "Anton", Impact, sans-serif;
+  --fuente-texto: "Inter", system-ui, sans-serif;
+
+  --ancho-max: 1200px;
+  --radio: 14px;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--negro);
+  color: var(--gris-claro);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.55;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--rojo-claro); }
+a:hover { color: #FF8A80; }
+h1, h2, h3, p { margin: 0; }
+
+.contenedor { max-width: var(--ancho-max); margin: 0 auto; padding: 0 24px; }
+.seccion { padding: 88px 0; }
+.seccion--oscura { background: var(--negro-2); }
+.centrado { text-align: center; align-items: center; }
+
+.etiqueta {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--rojo-claro);
+  text-transform: uppercase;
+}
+.titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.texto { color: var(--gris); }
+.texto-suave { color: var(--gris-medio); }
+.rojo { color: var(--rojo-claro); }
+.encabezado { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+
+/* ---------- 3. Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 16px 28px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.boton--rojo { background: var(--rojo); color: #fff; }
+.boton--rojo:hover { background: #B8231C; color: #fff; }
+.boton--borde { border: 1px solid #52525B; color: var(--gris-claro); font-weight: 600; }
+.boton--borde:hover { border-color: var(--gris-claro); color: #fff; }
+.boton--negro { background: var(--negro); color: #fff; }
+.boton--negro:hover { color: #fff; opacity: .9; }
+
+/* ---------- 4. Encabezado y menú ---------- */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+.logo { font-family: var(--fuente-titulos); font-size: 30px; letter-spacing: 3px; color: #fff; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px; font-weight: 500; }
+.menu a { color: var(--gris); text-decoration: none; }
+.menu a:hover { color: #fff; }
+.menu .boton { padding: 12px 20px; font-size: 15px; }
+
+/* ---------- 5. Portada ---------- */
+.portada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 88px;
+}
+.portada__texto { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.portada__titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.portada__bajada { font-size: 20px; color: var(--gris); max-width: 540px; }
+.portada__botones { display: flex; flex-wrap: wrap; gap: 14px; }
+.portada__datos { display: flex; flex-wrap: wrap; gap: 32px; padding-top: 8px; }
+.dato__numero { font-family: var(--fuente-titulos); font-size: 32px; }
+.dato__texto { font-size: 14px; color: var(--gris-medio); }
+.portada__foto {
+  flex: 1 1 380px;
+  min-width: 0;
+  width: 100%;
+  height: 640px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 16px;
+  border: 1px solid var(--borde);
+}
+
+/* ---------- 6. Sobre mí ---------- */
+.dos-columnas { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.sobre-mi__foto {
+  flex: 1 1 340px;
+  min-width: 0;
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 16px;
+  border: 1px solid var(--borde);
+}
+.sobre-mi__texto { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+/* ---------- 7. Tarjetas (Qué incluye) ---------- */
+.rejilla { display: flex; flex-wrap: wrap; gap: 20px; }
+.tarjeta {
+  flex: 1 1 260px;
+  background: var(--negro-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tarjeta h3 { font-size: 20px; }
+.tarjeta p { color: var(--gris-medio); font-size: 16px; }
+.icono { width: 32px; height: 32px; stroke: var(--rojo-claro); }
+
+/* ---------- 8. Planes ---------- */
+.plan {
+  flex: 1 1 300px;
+  background: var(--negro);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.plan--destacado { border: 2px solid var(--rojo-claro); }
+.plan__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.plan h3 { font-size: 22px; }
+.plan__precio { font-family: var(--fuente-titulos); font-size: 44px; }
+.plan__precio span { font-family: var(--fuente-texto); font-size: 16px; color: var(--gris-medio); }
+.plan ul { margin: 0; padding-left: 20px; color: var(--gris); display: flex; flex-direction: column; gap: 8px; }
+.plan .boton { margin-top: auto; padding: 14px; }
+.insignia { background: var(--rojo); color: #fff; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+
+/* ---------- 9. Pasos ---------- */
+.paso { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
+.paso__numero { font-family: var(--fuente-titulos); font-size: 56px; color: var(--rojo-claro); line-height: 1; }
+.paso h3 { font-size: 20px; }
+.paso p { color: var(--gris-medio); }
+
+/* ---------- 10. Transformación (antes / después) ---------- */
+.comparador { display: flex; flex-direction: column; gap: 16px; align-items: center; margin-bottom: 40px; }
+.comparador__marco {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--borde);
+  background: var(--negro);
+}
+.comparador__marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.comparador__despues { object-position: center 30%; }
+.comparador__antes { object-position: center 40%; clip-path: inset(0 50% 0 0); }
+.comparador__linea {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 3px; margin-left: -1px; background: #fff;
+  pointer-events: none;
+}
+.comparador__rotulo {
+  position: absolute; top: 14px;
+  color: #fff; font-family: var(--fuente-titulos); letter-spacing: 2px;
+  padding: 6px 12px; border-radius: 6px;
+}
+.comparador__rotulo--antes { left: 14px; background: rgba(14, 14, 16, .8); }
+.comparador__rotulo--despues { right: 14px; background: var(--rojo); }
+.comparador label {
+  width: 100%; max-width: 460px;
+  display: flex; flex-direction: column; gap: 8px;
+  font-size: 15px; color: var(--gris-medio); text-align: center;
+}
+.comparador input[type="range"] { width: 100%; height: 32px; accent-color: var(--rojo); }
+
+/* ---------- 11. Calculadora ---------- */
+.calculadora { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.calculadora__intro { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.calculadora__caja {
+  flex: 1 1 520px;
+  min-width: 0;
+  background: var(--negro-2);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.campo { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: var(--gris); }
+.campos { display: flex; flex-wrap: wrap; gap: 14px; }
+.campos .campo { flex: 1 1 140px; }
+.campo input, .campo select {
+  width: 100%;
+  background: var(--negro);
+  color: var(--gris-claro);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 17px;
+  font-family: var(--fuente-texto);
+}
+.campo input:focus, .campo select:focus { outline: 2px solid var(--rojo-claro); outline-offset: 1px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.opcion {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--fuente-texto);
+  cursor: pointer;
+  background: var(--negro);
+  color: var(--gris);
+  border: 1px solid var(--borde-fuerte);
+}
+.opcion[aria-pressed="true"] { background: var(--rojo); color: #fff; border-color: var(--rojo); }
+.resultado { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--borde); padding-top: 20px; }
+.resultado[hidden], .aviso[hidden] { display: none; }
+.cifras { display: flex; flex-wrap: wrap; gap: 12px; }
+.cifra { flex: 1 1 120px; background: var(--negro); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; text-align: center; }
+.cifra--principal { border-color: var(--rojo-claro); }
+.cifra__numero { font-family: var(--fuente-titulos); font-size: 36px; }
+.cifra__texto { font-size: 13px; color: var(--gris-medio); }
+.nota { font-size: 13px; color: var(--gris-medio); }
+
+/* ---------- 12. Preguntas frecuentes ---------- */
+.preguntas { max-width: 860px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 28px; }
+.pregunta { border-top: 1px solid var(--borde); padding-top: 20px; }
+.pregunta h3 { font-size: 19px; margin-bottom: 6px; }
+.pregunta p { color: var(--gris-medio); }
+
+/* ---------- 13. Llamado final y pie ---------- */
+.llamado {
+  background: var(--rojo);
+  border-radius: 20px;
+  padding: 56px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+.llamado .titulo { font-size: clamp(36px, 5vw, 64px); }
+.llamado p { font-size: 19px; max-width: 560px; }
+.pie { border-top: 1px solid var(--borde); padding: 32px 0; margin-top: 88px; }
+.pie .contenedor { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: var(--gris-medio); font-size: 15px; }
+.pie__redes { display: flex; gap: 20px; flex-wrap: wrap; }
+
+/* ---------- 14. Botón flotante de WhatsApp ---------- */
+.whatsapp-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: var(--rojo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+}
+.whatsapp-flotante svg { width: 30px; height: 30px; stroke: #fff; }
+
+/* ---------- 15. Accesibilidad ---------- */
+:focus-visible { outline: 2px solid var(--rojo-claro); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
