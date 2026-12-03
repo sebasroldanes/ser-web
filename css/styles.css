@@ -324,10 +324,15 @@ h1, h2, h3, p { margin: 0; }
 .logo { font-family: "Bungee", Impact, sans-serif; letter-spacing: 1px; }
 .logo .marca { letter-spacing: 1px; }
 /* En los titulares grandes, Bungee es más ancha: se reduce un poco para que quede pareja */
-.portada__titulo .marca, .titulo .marca { font-size: .84em; }
-.portada__titulo .marca { text-shadow: 3px 3px 0 var(--rojo); }
-.portada__titulo .rojo .marca { text-shadow: 3px 3px 0 #fff; }
-.llamado .marca { text-shadow: 3px 3px 0 var(--negro); }
+/* SER más grande que las demás palabras, para que resalte */
+.portada__titulo .marca, .titulo .marca {
+  font-size: 1.3em;
+  line-height: .9;
+  vertical-align: -0.06em;
+}
+.portada__titulo .marca { text-shadow: 0 0 28px rgba(209, 42, 34, .55); }
+.portada__titulo .rojo .marca { color: var(--rojo-claro); text-shadow: 0 0 28px rgba(255, 90, 78, .45); }
+.llamado .marca { text-shadow: 0 4px 18px rgba(0, 0, 0, .45); }
 
 /* ---------- 17. Logo SER (imagen) en el encabezado ---------- */
 .logo { display: block; line-height: 0; }
