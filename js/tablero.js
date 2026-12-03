@@ -169,7 +169,7 @@ function pintar() {
   $('puntos').textContent = e.puntos.toLocaleString('es-CO');
 
   // Nivel
-  $('nivel-nombre').textContent = e.nivel.nombre;
+  $('nivel-nombre').innerHTML = e.nivel.nombre === 'SER' ? '<span class="marca">SER</span>' : e.nivel.nombre;
   if (e.siguiente) {
     const tramo = e.siguiente.desde - e.nivel.desde;
     const avance = Math.min(100, ((e.puntos - e.nivel.desde) / tramo) * 100);
@@ -180,7 +180,7 @@ function pintar() {
     $('nivel-falta').textContent = 'Llegaste al nivel máximo: eres lo que soñabas ser.';
   }
   $('niveles').innerHTML = NIVELES.map((n, i) =>
-    `<li class="${i < e.nivelIndice ? 'pasado' : i === e.nivelIndice ? 'actual' : ''}">${n.nombre}</li>`).join('');
+    `<li class="${i < e.nivelIndice ? 'pasado' : i === e.nivelIndice ? 'actual' : ''}">${n.nombre === 'SER' ? '<span class="marca">SER</span>' : n.nombre}</li>`).join('');
 
   // Meta de peso
   const p = datos.perfil;

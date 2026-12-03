@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
   <link rel="stylesheet" href="css/tablero.css">
 </head>
 <body>
@@ -27,7 +28,7 @@
   <main>
     <!-- ===== BIENVENIDA (primera vez) ===== -->
     <section id="bienvenida" class="bienvenida" hidden>
-      <p class="etiqueta">Mi tablero SER</p>
+      <p class="etiqueta">Mi tablero <span class="marca">SER</span></p>
       <h1 class="titulo">Tu transformación, <span class="rojo">paso a paso</span></h1>
       <p class="texto">Marca cada día las tareas de tu plan. Mantén tu racha, suma puntos, sube de nivel hasta llegar a <span class="marca">SER</span>, desbloquea insignias y gana premios reales.</p>
       <form id="form-perfil" class="panel" novalidate>
@@ -45,7 +46,7 @@
     <!-- ===== TABLERO ===== -->
     <section id="tablero" class="tablero" hidden>
       <div>
-        <p class="etiqueta">Mi tablero SER</p>
+        <p class="etiqueta">Mi tablero <span class="marca">SER</span></p>
         <h1 class="titulo" id="saludo">Hola</h1>
       </div>
 
@@ -60,7 +61,7 @@
           </div>
         </div>
         <div class="panel resumen__puntos">
-          <p class="texto-suave">Puntos SER</p>
+          <p class="texto-suave">Puntos <span class="marca">SER</span></p>
           <div class="puntos__numero" id="puntos">0</div>
           <p class="nota">Entreno +10 · Comidas +10 · Agua +5 · Sueño +5 · Check-in +25 · Récord +15</p>
         </div>
@@ -139,7 +140,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>
   </a>
 
-  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
   <script src="js/tablero.js"></script>
 </body>

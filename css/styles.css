@@ -357,3 +357,32 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .logo img { animation: none; transition: none; }
 }
+
+/* ---------- 18. Logo en lugar de la palabra SER ----------
+   Se activa con SER_COMO_LOGO en js/config.js.
+   El texto "SER" sigue ahí (invisible) para lectores de pantalla y buscadores. */
+.ser-logo .marca {
+  display: inline-block;
+  height: 1.3em;
+  width: 3.25em;               /* el logo mide 2,5 veces su alto */
+  background: url("../img/logo-ser.png") center / contain no-repeat;
+  color: transparent !important;
+  text-shadow: none !important;
+  letter-spacing: 0;
+  overflow: hidden;
+  vertical-align: -0.32em;
+  white-space: nowrap;
+}
+/* En los titulares grandes, el logo es más grande que las otras palabras */
+.ser-logo .portada__titulo .marca,
+.ser-logo .titulo .marca {
+  font-size: 1em;
+  height: 1.15em;
+  width: 2.875em;
+  vertical-align: -0.12em;
+  filter: drop-shadow(0 0 16px rgba(209, 42, 34, .45));
+}
+/* Sobre fondo rojo, una sombra para que el trazo rojo del logo no se pierda */
+.ser-logo .llamado .marca,
+.ser-logo .boton--rojo .marca,
+.ser-logo .resumen__racha .marca { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .7)); }

@@ -19,6 +19,7 @@ img/              → fotos y favicon
 
 - **Número de WhatsApp:** abre `js/config.js` y cambia `const WHATSAPP = 'TU-NUMERO';` por tu número con código de país, sin `+` ni espacios. Ejemplo: `'573001234567'`. Todos los botones de WhatsApp se actualizan solos.
 - **Precios:** busca `plan__precio` en `index.html`.
+- **Logo o texto SER:** en `js/config.js`, `SER_COMO_LOGO = true` muestra el logo en lugar de la palabra SER; `false` vuelve al texto.
 - **Reglas del tablero:** puntos, niveles, insignias y premios están al inicio de `js/tablero.js`.
 - **Colores:** cambia las variables `--rojo` y `--negro` al inicio de `css/styles.css`.
 

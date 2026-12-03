@@ -13,3 +13,8 @@ const MENSAJE_WHATSAPP = 'Hola Sebas, quiero información sobre la asesoría SER
 function enlaceWhatsApp(mensaje) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje || MENSAJE_WHATSAPP)}`;
 }
+
+/* Mostrar el logo en lugar de la palabra SER en toda la página.
+   true = logo · false = texto en letra Bungee */
+const SER_COMO_LOGO = true;
+if (SER_COMO_LOGO) document.documentElement.classList.add('ser-logo');
