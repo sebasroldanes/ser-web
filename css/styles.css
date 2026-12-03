@@ -313,3 +313,18 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- 15. Accesibilidad ---------- */
 :focus-visible { outline: 2px solid var(--rojo-claro); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- 16. Tipografía de marca: la palabra SER ---------- */
+.marca {
+  font-family: "Bungee", Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.logo { font-family: "Bungee", Impact, sans-serif; letter-spacing: 1px; }
+.logo .marca { letter-spacing: 1px; }
+/* En los titulares grandes, Bungee es más ancha: se reduce un poco para que quede pareja */
+.portada__titulo .marca, .titulo .marca { font-size: .84em; }
+.portada__titulo .marca { text-shadow: 3px 3px 0 var(--rojo); }
+.portada__titulo .rojo .marca { text-shadow: 3px 3px 0 #fff; }
+.llamado .marca { text-shadow: 3px 3px 0 var(--negro); }
