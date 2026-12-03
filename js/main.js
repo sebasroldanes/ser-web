@@ -3,11 +3,7 @@
    Interactividad de la página
    ========================================================== */
 
-/* ---------- CONFIGURACIÓN ----------
-   Cambia aquí tu número de WhatsApp (código de país + número, sin + ni espacios).
-   Ejemplo para Colombia: '573001234567' */
-const WHATSAPP = 'TU-NUMERO';
-const MENSAJE_WHATSAPP = 'Hola Sebas, quiero información sobre la asesoría SER';
+/* El número de WhatsApp se cambia en js/config.js */
 
 /* ---------- 1. Enlaces de WhatsApp ----------
    Todo enlace con el atributo data-whatsapp abre el chat.
@@ -16,7 +12,7 @@ function configurarWhatsApp() {
   document.querySelectorAll('[data-whatsapp]').forEach((enlace) => {
     const plan = enlace.dataset.plan;
     const mensaje = plan ? `Hola Sebas, quiero el plan ${plan}` : MENSAJE_WHATSAPP;
-    enlace.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+    enlace.href = enlaceWhatsApp(mensaje);
     enlace.target = '_blank';
     enlace.rel = 'noopener';
   });

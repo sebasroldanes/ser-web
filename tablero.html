@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi tablero SER | Racha, puntos, insignias y premios</title>
+  <meta name="description" content="Tu tablero SER: cumple tus tareas, mantén tu racha, sube de nivel, gana insignias y reclama premios reales.">
+  <meta name="theme-color" content="#0E0E10">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tablero.css">
+</head>
+<body>
+
+  <header class="contenedor cabecera">
+    <a href="index.html" class="logo" aria-label="SER, volver al inicio"><img src="img/logo-ser.png" alt="SER" width="640" height="256"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#planes">Planes</a>
+      <a href="#" data-whatsapp class="boton boton--rojo">Escríbeme</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== BIENVENIDA (primera vez) ===== -->
+    <section id="bienvenida" class="bienvenida" hidden>
+      <p class="etiqueta">Mi tablero SER</p>
+      <h1 class="titulo">Tu transformación, <span class="rojo">paso a paso</span></h1>
+      <p class="texto">Marca cada día las tareas de tu plan. Mantén tu racha, suma puntos, sube de nivel hasta llegar a <span class="marca">SER</span>, desbloquea insignias y gana premios reales.</p>
+      <form id="form-perfil" class="panel" novalidate>
+        <label class="campo">¿Cómo te llamas?<input type="text" id="perfil-nombre" autocomplete="given-name" placeholder="Tu nombre"></label>
+        <div class="campos">
+          <label class="campo">Peso actual (kg)<input type="number" id="perfil-peso" inputmode="decimal" placeholder="85"></label>
+          <label class="campo">Peso meta (kg)<input type="number" id="perfil-meta" inputmode="decimal" placeholder="75"></label>
+        </div>
+        <p id="perfil-error" class="error" hidden>Escribe tu nombre, tu peso actual y tu peso meta.</p>
+        <button type="submit" class="boton boton--rojo" style="border: 0; cursor: pointer; font-size: 17px">Empezar mi transformación</button>
+        <p class="nota">Tu progreso se guarda en este celular o computador. Sebas lo revisa con tus check-ins antes de entregar cualquier premio.</p>
+      </form>
+    </section>
+
+    <!-- ===== TABLERO ===== -->
+    <section id="tablero" class="tablero" hidden>
+      <div>
+        <p class="etiqueta">Mi tablero SER</p>
+        <h1 class="titulo" id="saludo">Hola</h1>
+      </div>
+
+      <!-- Racha y puntos -->
+      <div class="resumen">
+        <div class="resumen__racha">
+          <span class="llama" aria-hidden="true">🔥</span>
+          <div>
+            <div class="racha__numero" id="racha-numero">0</div>
+            <div class="racha__texto" id="racha-texto">días de racha</div>
+            <div class="racha__comodin" id="comodin">Comodín de esta semana: disponible</div>
+          </div>
+        </div>
+        <div class="panel resumen__puntos">
+          <p class="texto-suave">Puntos SER</p>
+          <div class="puntos__numero" id="puntos">0</div>
+          <p class="nota">Entreno +10 · Comidas +10 · Agua +5 · Sueño +5 · Check-in +25 · Récord +15</p>
+        </div>
+      </div>
+
+      <!-- Nivel -->
+      <div class="panel">
+        <p class="texto-suave">Tu nivel</p>
+        <div class="nivel__nombre" id="nivel-nombre">Novato</div>
+        <div class="barra" role="presentation"><div class="barra__relleno" id="nivel-barra"></div></div>
+        <p class="texto" id="nivel-falta"></p>
+        <ol class="niveles" id="niveles" aria-label="Niveles de transformación"></ol>
+      </div>
+
+      <!-- Semana y tareas -->
+      <div class="panel">
+        <h2>Mi semana</h2>
+        <div class="semana" id="semana"></div>
+        <p class="nota">Un día cuenta para la racha cuando cumples el entreno y las comidas. Cada semana tienes 1 día comodín: si fallas un día, tu racha no se rompe.</p>
+        <h2 id="dia-titulo">Tareas de hoy</h2>
+        <div class="tareas" id="tareas"></div>
+      </div>
+
+      <!-- Meta, check-in y récord -->
+      <div class="fila">
+        <div class="panel">
+          <h2>Mi meta</h2>
+          <div class="barra" role="presentation"><div class="barra__relleno" id="meta-barra"></div></div>
+          <p class="texto" id="meta-texto"></p>
+          <form id="form-checkin" class="mini-form" novalidate>
+            <label class="campo">Check-in semanal: peso de hoy (kg)<input type="number" id="checkin-peso" inputmode="decimal" placeholder="80"></label>
+            <button type="submit" class="boton boton--rojo">Enviar +25</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Récord personal</h2>
+          <form id="form-record" class="mini-form" novalidate>
+            <label class="campo">Ejercicio<input type="text" id="record-ejercicio" placeholder="Sentadilla"></label>
+            <label class="campo">Peso (kg)<input type="number" id="record-peso" inputmode="decimal" placeholder="100"></label>
+            <button type="submit" class="boton boton--rojo">Guardar +15</button>
+          </form>
+          <ul class="historial" id="historial"></ul>
+        </div>
+      </div>
+
+      <!-- Insignias -->
+      <div class="panel">
+        <h2>Mis insignias</h2>
+        <ul class="insignias" id="insignias"></ul>
+      </div>
+
+      <!-- Premios -->
+      <div class="panel">
+        <h2>Premios</h2>
+        <p class="texto-suave">Cuando desbloqueas un premio, tócalo para reclamarlo por WhatsApp. Sebas confirma tu progreso con tus check-ins.</p>
+        <ul class="premios" id="premios"></ul>
+      </div>
+
+      <div class="acciones">
+        <button type="button" id="enviar-sebas" class="boton boton--borde" style="background: none; cursor: pointer; font-size: 16px; font-family: var(--fuente-texto)">Enviar mi tablero a Sebas</button>
+        <button type="button" id="reiniciar" class="boton--texto">Reiniciar mi tablero</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© <span id="anio">2026</span> <span class="marca">SER</span> · Puedes ser lo que sueñas ser</p>
+      <div class="pie__redes"><a href="https://www.instagram.com/sebasespinosa_24/" target="_blank" rel="noopener">@sebasespinosa_24</a></div>
+    </div>
+  </footer>
+
+  <div id="aviso" class="aviso-celebracion" role="status" aria-live="polite"></div>
+
+  <a href="#" data-whatsapp class="whatsapp-flotante" aria-label="Escríbeme por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tablero.js"></script>
+</body>
+</html>

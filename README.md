@@ -7,14 +7,19 @@ Página web de las asesorías fitness online de **Sebastián Roldán Espinosa**:
 ```
 index.html        → contenido de la página
 css/styles.css    → colores, letras y diseño (los colores de marca están arriba, en :root)
+tablero.html      → Mi tablero SER: racha, puntos, niveles, insignias y premios
+css/tablero.css   → estilos del tablero
+js/config.js      → número de WhatsApp (se cambia aquí)
 js/main.js        → WhatsApp, calculadora de macros y comparador antes/después
+js/tablero.js     → reglas del juego: puntos, niveles, insignias y premios (arriba del archivo)
 img/              → fotos y favicon
 ```
 
 ## Cambios rápidos
 
-- **Número de WhatsApp:** abre `js/main.js` y cambia `const WHATSAPP = 'TU-NUMERO';` por tu número con código de país, sin `+` ni espacios. Ejemplo: `'573001234567'`. Todos los botones de WhatsApp se actualizan solos.
+- **Número de WhatsApp:** abre `js/config.js` y cambia `const WHATSAPP = 'TU-NUMERO';` por tu número con código de país, sin `+` ni espacios. Ejemplo: `'573001234567'`. Todos los botones de WhatsApp se actualizan solos.
 - **Precios:** busca `plan__precio` en `index.html`.
+- **Reglas del tablero:** puntos, niveles, insignias y premios están al inicio de `js/tablero.js`.
 - **Colores:** cambia las variables `--rojo` y `--negro` al inicio de `css/styles.css`.
 
 ## Ver la página en tu computador
