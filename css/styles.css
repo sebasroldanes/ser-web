@@ -328,3 +328,27 @@ h1, h2, h3, p { margin: 0; }
 .portada__titulo .marca { text-shadow: 3px 3px 0 var(--rojo); }
 .portada__titulo .rojo .marca { text-shadow: 3px 3px 0 #fff; }
 .llamado .marca { text-shadow: 3px 3px 0 var(--negro); }
+
+/* ---------- 17. Logo SER (imagen) en el encabezado ---------- */
+.logo { display: block; line-height: 0; }
+.logo img {
+  height: 72px;
+  width: auto;
+  filter: drop-shadow(0 0 18px rgba(209, 42, 34, .35));
+  animation: logo-entrada .9s ease-out both;
+  transition: transform .25s ease, filter .25s ease;
+}
+.logo:hover img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 26px rgba(209, 42, 34, .6));
+}
+@keyframes logo-entrada {
+  from { opacity: 0; transform: translateY(-8px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+@media (max-width: 600px) {
+  .logo img { height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo img { animation: none; transition: none; }
+}
