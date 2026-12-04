@@ -31,7 +31,7 @@
       <a href="#calculadora-seccion">Calculadora</a>
       <a href="#preguntas">Preguntas frecuentes</a>
       <a href="tablero.html">Mi tablero</a>
-      <a href="#" data-whatsapp class="boton boton--rojo">Quiero mi asesoría</a>
+      <a href="#valoracion" class="boton boton--rojo">Valoración gratuita</a>
     </nav>
   </header>
 
@@ -44,7 +44,7 @@
         <p class="portada__bajada">Construye tu mejor físico con un plan de entrenamiento y nutrición diseñado por un profesional en Deporte y competidor de fisiculturismo. Sin rutinas genéricas: un plan hecho a tu medida y con seguimiento real.</p>
         <div class="portada__botones">
           <a href="#" data-whatsapp class="boton boton--rojo">Empieza hoy por WhatsApp</a>
-          <a href="#planes" class="boton boton--borde">Ver planes</a>
+          <a href="#valoracion" class="boton boton--borde">Hacer mi valoración gratuita</a>
         </div>
         <div class="portada__datos">
           <div><div class="dato__numero">Profesional</div><div class="dato__texto">En Deporte</div></div>
@@ -152,10 +152,114 @@
           <h2 class="titulo">Empieza en tres pasos</h2>
         </div>
         <div class="rejilla">
-          <div class="paso"><div class="paso__numero">01</div><h3>Escríbeme</h3><p>Cuéntame tu objetivo por WhatsApp y elige tu plan.</p></div>
-          <div class="paso"><div class="paso__numero">02</div><h3>Completa tu evaluación</h3><p>Me envías tus fotos, medidas, horarios y experiencia de entrenamiento.</p></div>
+          <div class="paso"><div class="paso__numero">01</div><h3>Haz tu valoración gratuita</h3><p>Responde cinco preguntas y tus respuestas me llegan por WhatsApp.</p></div>
+          <div class="paso"><div class="paso__numero">02</div><h3>Elige tu plan</h3><p>Te recomiendo el plan ideal para ti y me envías tus fotos y medidas.</p></div>
           <div class="paso"><div class="paso__numero">03</div><h3>Recibe tu plan</h3><p>Te entrego tu rutina y tu nutrición, y empezamos el seguimiento.</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== VALORACIÓN GRATUITA ===== -->
+    <section id="valoracion" class="seccion seccion--oscura">
+      <div class="contenedor valoracion">
+        <div class="valoracion__intro">
+          <p class="etiqueta">Valoración gratuita</p>
+          <h2 class="titulo">Cuéntame tu punto de partida</h2>
+          <p class="texto">Responde cinco preguntas en menos de un minuto. Tus respuestas me llegan ordenadas por WhatsApp, y así te respondo con el plan que mejor se ajusta a ti.</p>
+          <ul class="valoracion__beneficios">
+            <li>Sin costo y sin compromiso</li>
+            <li>Respuesta personal de Sebas</li>
+            <li>Recomendación del plan ideal para ti</li>
+          </ul>
+        </div>
+
+        <form id="form-valoracion" class="valoracion__caja" novalidate>
+          <div class="valoracion__progreso">
+            <span id="val-paso-texto">Paso 1 de 6</span>
+            <div class="barra" role="presentation"><div class="barra__relleno" id="val-barra" style="width: 16.6%"></div></div>
+          </div>
+
+          <!-- Paso 1: objetivo -->
+          <fieldset class="paso-val" data-paso="1">
+            <legend>¿Cuál es tu objetivo principal?</legend>
+            <div class="opciones-val">
+              <label class="opcion-val"><input type="radio" name="objetivo" value="Perder grasa"><span>Perder grasa</span></label>
+              <label class="opcion-val"><input type="radio" name="objetivo" value="Ganar músculo"><span>Ganar músculo</span></label>
+              <label class="opcion-val"><input type="radio" name="objetivo" value="Perder grasa y ganar músculo"><span>Perder grasa y ganar músculo</span></label>
+              <label class="opcion-val"><input type="radio" name="objetivo" value="Prepararme para una competencia"><span>Prepararme para una competencia</span></label>
+              <label class="opcion-val"><input type="radio" name="objetivo" value="Mejorar mi salud y mi energía"><span>Mejorar mi salud y mi energía</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Paso 2: nivel -->
+          <fieldset class="paso-val" data-paso="2" hidden>
+            <legend>¿Cuál es tu nivel de entrenamiento?</legend>
+            <div class="opciones-val">
+              <label class="opcion-val"><input type="radio" name="nivel" value="Principiante"><span>Principiante<small>Menos de 6 meses entrenando</small></span></label>
+              <label class="opcion-val"><input type="radio" name="nivel" value="Intermedio"><span>Intermedio<small>Entre 6 meses y 2 años</small></span></label>
+              <label class="opcion-val"><input type="radio" name="nivel" value="Avanzado"><span>Avanzado<small>Más de 2 años de forma constante</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Paso 3: días y lugar -->
+          <fieldset class="paso-val" data-paso="3" hidden>
+            <legend>¿Cuántos días a la semana puedes entrenar?</legend>
+            <div class="opciones-val opciones-val--fila">
+              <label class="opcion-val opcion-val--corta"><input type="radio" name="dias" value="2"><span>2</span></label>
+              <label class="opcion-val opcion-val--corta"><input type="radio" name="dias" value="3"><span>3</span></label>
+              <label class="opcion-val opcion-val--corta"><input type="radio" name="dias" value="4"><span>4</span></label>
+              <label class="opcion-val opcion-val--corta"><input type="radio" name="dias" value="5"><span>5</span></label>
+              <label class="opcion-val opcion-val--corta"><input type="radio" name="dias" value="6"><span>6</span></label>
+            </div>
+            <p class="pregunta-val">¿Dónde vas a entrenar?</p>
+            <div class="opciones-val opciones-val--fila">
+              <label class="opcion-val"><input type="radio" name="lugar" value="en el gimnasio"><span>En el gimnasio</span></label>
+              <label class="opcion-val"><input type="radio" name="lugar" value="en casa"><span>En casa</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Paso 4: lesiones -->
+          <fieldset class="paso-val" data-paso="4" hidden>
+            <legend>¿Tienes alguna lesión o condición médica?</legend>
+            <div class="opciones-val opciones-val--fila">
+              <label class="opcion-val"><input type="radio" name="lesion" value="No"><span>No</span></label>
+              <label class="opcion-val"><input type="radio" name="lesion" value="Sí"><span>Sí</span></label>
+            </div>
+            <label class="campo" id="val-lesion-detalle" hidden>Cuéntame brevemente cuál
+              <textarea id="val-lesion-texto" rows="3" maxlength="300" placeholder="Ej.: dolor en la rodilla derecha al hacer sentadilla"></textarea>
+            </label>
+          </fieldset>
+
+          <!-- Paso 5: acompañamiento -->
+          <fieldset class="paso-val" data-paso="5" hidden>
+            <legend>¿Qué tipo de acompañamiento buscas?</legend>
+            <div class="opciones-val">
+              <label class="opcion-val"><input type="radio" name="plan" value="SER Básico"><span>SER Básico<small>Rutina y guía de alimentación, revisión cada 15 días</small></span></label>
+              <label class="opcion-val"><input type="radio" name="plan" value="SER Pro"><span>SER Pro<small>Plan completo, seguimiento semanal y chat por WhatsApp</small></span></label>
+              <label class="opcion-val"><input type="radio" name="plan" value="SER Competidor"><span>SER Competidor<small>Todo lo de SER Pro más la preparación para la tarima</small></span></label>
+              <label class="opcion-val"><input type="radio" name="plan" value="No estoy seguro"><span>No estoy seguro<small>Prefiero que Sebas me recomiende</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Paso 6: datos y envío -->
+          <fieldset class="paso-val" data-paso="6" hidden>
+            <legend>Último paso: ¿cómo te llamas?</legend>
+            <label class="campo">Nombre<input type="text" id="val-nombre" autocomplete="name" maxlength="60" placeholder="Tu nombre"></label>
+            <div class="resumen-val" id="val-resumen" aria-live="polite"></div>
+            <label class="autorizacion">
+              <input type="checkbox" id="val-autorizo">
+              <span>Autorizo a Sebastián Roldán Espinosa a usar estos datos, incluidos los relacionados con mi salud, únicamente para preparar mi valoración y mi plan. Puedo pedir que los elimine en cualquier momento.</span>
+            </label>
+          </fieldset>
+
+          <p class="error" id="val-error" hidden></p>
+
+          <div class="valoracion__botones">
+            <button type="button" class="boton boton--borde" id="val-atras" hidden>Atrás</button>
+            <button type="button" class="boton boton--rojo" id="val-siguiente">Siguiente</button>
+            <button type="submit" class="boton boton--rojo" id="val-enviar" hidden>Enviar por WhatsApp</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -289,5 +393,6 @@
   </a>
 
   <script src="js/main.js"></script>
+  <script src="js/valoracion.js"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ tablero.html      → Mi tablero SER: racha, puntos, niveles, insignias y premio
 css/tablero.css   → estilos del tablero
 js/config.js      → número de WhatsApp (se cambia aquí)
 js/main.js        → WhatsApp, calculadora de macros y comparador antes/después
+js/valoracion.js  → formulario de valoración gratuita (reglas del plan sugerido arriba del archivo)
 js/tablero.js     → reglas del juego: puntos, niveles, insignias y premios (arriba del archivo)
 img/              → fotos y favicon
 ```
