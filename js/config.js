@@ -25,7 +25,14 @@ if (SER_COMO_LOGO) document.documentElement.classList.add('ser-logo');
    Estos datos son públicos por diseño: la seguridad la dan las
    reglas de Firestore (archivo firestore.rules).
    Mientras esté en null, el tablero guarda todo solo en el dispositivo. */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyAg0dGqzVpLr2C4Fi_1kMBEqc_gG-y5YCA',
+  authDomain: 'ser-web-6aa37.firebaseapp.com',
+  projectId: 'ser-web-6aa37',
+  storageBucket: 'ser-web-6aa37.firebasestorage.app',
+  messagingSenderId: '313972680879',
+  appId: '1:313972680879:web:0c1af2bcb785d222880c5a',
+};
 
 /* Correo de Google con el que Sebas entra al panel del coach */
 const CORREO_COACH = '';
