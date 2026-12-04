@@ -11,7 +11,7 @@
 function configurarWhatsApp() {
   document.querySelectorAll('[data-whatsapp]').forEach((enlace) => {
     const plan = enlace.dataset.plan;
-    const mensaje = plan ? `Hola Sebas, quiero el plan ${plan}` : MENSAJE_WHATSAPP;
+    const mensaje = plan ? `Hola, Sebas. Quiero el plan ${plan}.` : MENSAJE_WHATSAPP;
     enlace.href = enlaceWhatsApp(mensaje);
     enlace.target = '_blank';
     enlace.rel = 'noopener';

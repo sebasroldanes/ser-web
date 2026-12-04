@@ -5,10 +5,10 @@
 
 /* ---------- REGLAS DEL JUEGO (puedes cambiarlas aquí) ---------- */
 const TAREAS = [
-  { id: 'entreno', nombre: 'Cumplí mi entreno', detalle: 'O mi descanso programado', puntos: 10, icono: '🏋️' },
+  { id: 'entreno', nombre: 'Cumplí mi entrenamiento', detalle: 'O mi descanso programado', puntos: 10, icono: '🏋️' },
   { id: 'comidas', nombre: 'Cumplí mis comidas', detalle: 'Según mi plan de alimentación', puntos: 10, icono: '🍽️' },
-  { id: 'agua',    nombre: 'Tomé mi agua',      detalle: 'La meta de litros de mi plan', puntos: 5,  icono: '💧' },
-  { id: 'sueno',   nombre: 'Dormí bien',        detalle: '7 horas o más',                puntos: 5,  icono: '😴' },
+  { id: 'agua',    nombre: 'Tomé mi agua',      detalle: 'Los litros que indica mi plan', puntos: 5,  icono: '💧' },
+  { id: 'sueno',   nombre: 'Dormí bien',        detalle: 'Siete horas o más',                puntos: 5,  icono: '😴' },
 ];
 const PUNTOS_CHECKIN = 25;
 const PUNTOS_RECORD = 15;
@@ -25,23 +25,23 @@ const NIVELES = [
 ];
 
 const INSIGNIAS = [
-  { id: 'semana',     icono: '📅', nombre: 'Primera semana',  meta: '7 días de racha' },
-  { id: 'racha30',    icono: '🔥', nombre: '30 días de racha', meta: '30 días seguidos cumpliendo' },
-  { id: 'madrugador', icono: '🌅', nombre: 'Madrugador',      meta: 'Entrenar antes de las 7 a. m.' },
-  { id: 'hidratado',  icono: '💧', nombre: 'Hidratado',       meta: '7 días seguidos cumpliendo el agua' },
+  { id: 'semana',     icono: '📅', nombre: 'Primera semana',  meta: 'Siete días de racha' },
+  { id: 'racha30',    icono: '🔥', nombre: '30 días de racha', meta: '30 días seguidos cumpliendo tu plan' },
+  { id: 'madrugador', icono: '🌅', nombre: 'Madrugador',      meta: 'Entrenar antes de las 7:00 a. m.' },
+  { id: 'hidratado',  icono: '💧', nombre: 'Hidratado',       meta: 'Siete días seguidos cumpliendo con el agua' },
   { id: 'record',     icono: '🏆', nombre: 'Récord personal', meta: 'Subir de peso en un ejercicio' },
   { id: 'menos5',     icono: '⚖️', nombre: 'Primeros −5 kg',   meta: 'Bajar 5 kg desde tu peso inicial' },
-  { id: 'checkins',   icono: '✅', nombre: 'Check-in perfecto', meta: '4 check-ins semanales seguidos' },
+  { id: 'checkins',   icono: '✅', nombre: 'Reporte perfecto', meta: 'Cuatro reportes semanales seguidos' },
 ];
 
 const PREMIOS = [
   { id: 'descuento',    nombre: 'Descuento en tu siguiente mensualidad', requisito: 'Llega al nivel Guerrero',
     cumple: (e) => e.puntos >= 600 },
-  { id: 'camiseta',     nombre: 'Camiseta o gorra SER', requisito: 'Desbloquea la insignia 30 días de racha',
+  { id: 'camiseta',     nombre: 'Camiseta o gorra SER', requisito: 'Desbloquea la insignia «30 días de racha»',
     cumple: (e) => e.insignias.racha30 },
   { id: 'videollamada', nombre: 'Videollamada en vivo con Sebas', requisito: 'Llega al nivel Atleta',
     cumple: (e) => e.puntos >= 1000 },
-  { id: 'atleta-mes',   nombre: 'Aparecer como "Atleta SER del mes"', requisito: 'Logra el Check-in perfecto y postúlate',
+  { id: 'atleta-mes',   nombre: 'Ser el «Atleta SER del mes»', requisito: 'Consigue la insignia «Reporte perfecto» y postúlate',
     cumple: (e) => e.insignias.checkins },
 ];
 
@@ -174,7 +174,7 @@ function pintar() {
     const tramo = e.siguiente.desde - e.nivel.desde;
     const avance = Math.min(100, ((e.puntos - e.nivel.desde) / tramo) * 100);
     $('nivel-barra').style.width = `${avance}%`;
-    $('nivel-falta').textContent = `Te faltan ${e.siguiente.desde - e.puntos} puntos para ${e.siguiente.nombre}`;
+    $('nivel-falta').textContent = `Te faltan ${e.siguiente.desde - e.puntos} puntos para llegar a ${e.siguiente.nombre}.`;
   } else {
     $('nivel-barra').style.width = '100%';
     $('nivel-falta').textContent = 'Llegaste al nivel máximo: eres lo que soñabas ser.';
@@ -188,7 +188,7 @@ function pintar() {
   const hecho = Math.min(total, Math.max(0, (p.pesoInicial - e.pesoActual) * Math.sign(p.pesoInicial - p.pesoMeta)));
   $('meta-barra').style.width = `${(hecho / total) * 100}%`;
   $('meta-texto').textContent =
-    `${fmt(p.pesoInicial)} kg → ${fmt(e.pesoActual)} kg → meta ${fmt(p.pesoMeta)} kg · te faltan ${fmt(Math.max(0, total - hecho))} kg`;
+    `Inicio: ${fmt(p.pesoInicial)} kg · Hoy: ${fmt(e.pesoActual)} kg · Meta: ${fmt(p.pesoMeta)} kg · Te faltan ${fmt(Math.max(0, total - hecho))} kg.`;
 
   // Semana (últimos 7 días)
   const dias = [];
@@ -226,7 +226,7 @@ function pintar() {
   // Premios
   $('premios').innerHTML = PREMIOS.map((pr) => {
     const listo = pr.cumple(e);
-    const msg = `Hola Sebas, desbloqueé el premio "${pr.nombre}" en mi tablero SER. ` +
+    const msg = `Hola, Sebas. Desbloqueé el premio «${pr.nombre}» en mi tablero SER. ` +
       `Nombre: ${datos.perfil.nombre}. Nivel: ${e.nivel.nombre}. Puntos: ${e.puntos}. Racha: ${e.rachas.actual} días.`;
     return `<li class="premio ${listo ? 'listo' : ''}">
       <div><strong>${pr.nombre}</strong><small>${pr.requisito}</small></div>
@@ -236,10 +236,10 @@ function pintar() {
     </li>`;
   }).join('');
 
-  // Historial de check-ins y récords
+  // Historial de reportes semanales y récords
   $('historial').innerHTML = [
-    ...datos.checkins.map((c) => ({ fecha: c.fecha, texto: `Check-in semanal: ${fmt(c.peso)} kg` })),
-    ...datos.records.map((r) => ({ fecha: r.fecha, texto: `Récord: ${esc(r.ejercicio)} con ${fmt(r.peso)} kg` })),
+    ...datos.checkins.map((c) => ({ fecha: c.fecha, texto: `Reporte semanal: ${fmt(c.peso)} kg` })),
+    ...datos.records.map((r) => ({ fecha: r.fecha, texto: `Récord en ${esc(r.ejercicio)}: ${fmt(r.peso)} kg` })),
   ].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 8)
     .map((h) => `<li><span>${deClave(h.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}</span>${h.texto}</li>`).join('')
     || '<li class="texto-suave">Todavía no hay registros.</li>';
@@ -278,7 +278,7 @@ function configurar() {
     datos.perfil = { nombre, pesoInicial, pesoMeta, inicio: hoy() };
     guardar();
     pintar();
-    celebrar('¡Bienvenido a SER! Tu transformación empieza hoy.');
+    celebrar('¡Te damos la bienvenida a SER! Tu transformación empieza hoy.');
   });
 
   $('semana').addEventListener('click', (ev) => {
@@ -310,7 +310,7 @@ function configurar() {
     if (yaHoy) yaHoy.peso = peso; else datos.checkins.push({ fecha: hoy(), peso });
     guardar();
     ev.target.reset();
-    celebrar(yaHoy ? 'Check-in actualizado' : `+${PUNTOS_CHECKIN} puntos: check-in semanal enviado`);
+    celebrar(yaHoy ? 'Reporte semanal actualizado' : `+${PUNTOS_CHECKIN} puntos: reporte semanal enviado`);
     pintar();
   });
 
@@ -329,15 +329,15 @@ function configurar() {
   $('enviar-sebas').addEventListener('click', () => {
     const e = calcularEstado();
     const ganadas = INSIGNIAS.filter((i) => e.insignias[i.id]).map((i) => i.nombre).join(', ') || 'ninguna todavía';
-    const msg = `Hola Sebas, este es mi tablero SER. Nombre: ${datos.perfil.nombre}. Nivel: ${e.nivel.nombre}. ` +
-      `Puntos: ${e.puntos}. Racha: ${e.rachas.actual} días (mejor: ${e.rachas.mejor}). Peso actual: ${fmt(e.pesoActual)} kg. Insignias: ${ganadas}.`;
+    const msg = `Hola, Sebas. Este es mi tablero SER. Nombre: ${datos.perfil.nombre}. Nivel: ${e.nivel.nombre}. ` +
+      `Puntos: ${e.puntos}. Racha: ${e.rachas.actual} días (mejor racha: ${e.rachas.mejor}). Peso actual: ${fmt(e.pesoActual)} kg. Insignias: ${ganadas}.`;
     window.open(enlaceWhatsApp(msg), '_blank', 'noopener');
   });
 
   $('reiniciar').addEventListener('click', () => {
     if (!$('reiniciar').dataset.confirmar) {
       $('reiniciar').dataset.confirmar = '1';
-      $('reiniciar').textContent = 'Toca otra vez para borrar todo';
+      $('reiniciar').textContent = 'Toca de nuevo para borrar todo';
       setTimeout(() => { delete $('reiniciar').dataset.confirmar; $('reiniciar').textContent = 'Reiniciar mi tablero'; }, 4000);
       return;
     }

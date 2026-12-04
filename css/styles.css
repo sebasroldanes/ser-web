@@ -16,7 +16,7 @@
   --rojo: #D12A22;        /* botones y fondos rojos (texto blanco encima) */
   --rojo-claro: #FF5A4E;  /* texto rojo sobre fondo negro */
 
-  --fuente-titulos: "Anton", Impact, sans-serif;
+  --fuente-titulos: "Montserrat", "Inter", system-ui, sans-serif;
   --fuente-texto: "Inter", system-ui, sans-serif;
 
   --ancho-max: 1200px;
@@ -25,6 +25,7 @@
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -32,7 +33,9 @@ body {
   color: var(--gris-claro);
   font-family: var(--fuente-texto);
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 img { display: block; max-width: 100%; }
 a { color: var(--rojo-claro); }
@@ -53,9 +56,10 @@ h1, h2, h3, p { margin: 0; }
 }
 .titulo {
   font-family: var(--fuente-titulos);
-  font-weight: 400;
-  font-size: clamp(36px, 4.5vw, 56px);
-  line-height: 1.05;
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 .texto { color: var(--gris); }
@@ -107,15 +111,16 @@ h1, h2, h3, p { margin: 0; }
 .portada__texto { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .portada__titulo {
   font-family: var(--fuente-titulos);
-  font-weight: 400;
-  font-size: clamp(48px, 7vw, 88px);
-  line-height: 1;
+  font-weight: 900;
+  font-size: clamp(40px, 5.6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
 }
 .portada__bajada { font-size: 20px; color: var(--gris); max-width: 540px; }
 .portada__botones { display: flex; flex-wrap: wrap; gap: 14px; }
 .portada__datos { display: flex; flex-wrap: wrap; gap: 32px; padding-top: 8px; }
-.dato__numero { font-family: var(--fuente-titulos); font-size: 32px; }
+.dato__numero { font-family: var(--fuente-titulos); font-weight: 800; font-size: 24px; }
 .dato__texto { font-size: 14px; color: var(--gris-medio); }
 .portada__foto {
   flex: 1 1 380px;
@@ -172,7 +177,7 @@ h1, h2, h3, p { margin: 0; }
 .plan--destacado { border: 2px solid var(--rojo-claro); }
 .plan__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .plan h3 { font-size: 22px; }
-.plan__precio { font-family: var(--fuente-titulos); font-size: 44px; }
+.plan__precio { font-family: var(--fuente-titulos); font-weight: 800; font-size: 36px; letter-spacing: -0.01em; }
 .plan__precio span { font-family: var(--fuente-texto); font-size: 16px; color: var(--gris-medio); }
 .plan ul { margin: 0; padding-left: 20px; color: var(--gris); display: flex; flex-direction: column; gap: 8px; }
 .plan .boton { margin-top: auto; padding: 14px; }
@@ -180,7 +185,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- 9. Pasos ---------- */
 .paso { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
-.paso__numero { font-family: var(--fuente-titulos); font-size: 56px; color: var(--rojo-claro); line-height: 1; }
+.paso__numero { font-family: var(--fuente-titulos); font-weight: 900; font-size: 48px; color: var(--rojo-claro); line-height: 1; }
 .paso h3 { font-size: 20px; }
 .paso p { color: var(--gris-medio); }
 
@@ -206,7 +211,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .comparador__rotulo {
   position: absolute; top: 14px;
-  color: #fff; font-family: var(--fuente-titulos); letter-spacing: 2px;
+  color: #fff; font-family: var(--fuente-titulos); font-weight: 800; font-size: 13px; letter-spacing: 2px;
   padding: 6px 12px; border-radius: 6px;
 }
 .comparador__rotulo--antes { left: 14px; background: rgba(14, 14, 16, .8); }
@@ -265,7 +270,7 @@ h1, h2, h3, p { margin: 0; }
 .cifras { display: flex; flex-wrap: wrap; gap: 12px; }
 .cifra { flex: 1 1 120px; background: var(--negro); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; text-align: center; }
 .cifra--principal { border-color: var(--rojo-claro); }
-.cifra__numero { font-family: var(--fuente-titulos); font-size: 36px; }
+.cifra__numero { font-family: var(--fuente-titulos); font-weight: 800; font-size: 30px; }
 .cifra__texto { font-size: 13px; color: var(--gris-medio); }
 .nota { font-size: 13px; color: var(--gris-medio); }
 
@@ -287,7 +292,7 @@ h1, h2, h3, p { margin: 0; }
   text-align: center;
   color: #fff;
 }
-.llamado .titulo { font-size: clamp(36px, 5vw, 64px); }
+.llamado .titulo { font-size: clamp(30px, 4.2vw, 52px); }
 .llamado p { font-size: 19px; max-width: 560px; }
 .pie { border-top: 1px solid var(--borde); padding: 32px 0; margin-top: 88px; }
 .pie .contenedor { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: var(--gris-medio); font-size: 15px; }
@@ -316,14 +321,14 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- 16. Tipografía de marca: la palabra SER ---------- */
 .marca {
-  font-family: "Bungee", Impact, sans-serif;
-  font-weight: 400;
+  font-family: var(--fuente-titulos);
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: .02em;
 }
-.logo { font-family: "Bungee", Impact, sans-serif; letter-spacing: 1px; }
+.logo { font-family: var(--fuente-titulos); font-weight: 900; letter-spacing: 1px; }
 .logo .marca { letter-spacing: 1px; }
-/* En los titulares grandes, Bungee es más ancha: se reduce un poco para que quede pareja */
+/* Tamaño de la palabra SER dentro de los titulares */
 /* SER más grande que las demás palabras, para que resalte */
 .portada__titulo .marca, .titulo .marca {
   font-size: 1.3em;
@@ -386,3 +391,11 @@ h1, h2, h3, p { margin: 0; }
 .ser-logo .llamado .marca,
 .ser-logo .boton--rojo .marca,
 .ser-logo .resumen__racha .marca { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .7)); }
+
+/* ---------- 19. Ajustes tipográficos y menú en celular ---------- */
+.plan__precio span { font-weight: 500; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .menu a:not(.boton) { display: none; }  /* en celular solo queda el botón principal */
+  .cabecera { flex-wrap: nowrap; }
+  .menu .boton { padding: 10px 16px; font-size: 14px; }
+}

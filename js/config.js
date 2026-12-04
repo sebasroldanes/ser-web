@@ -7,7 +7,7 @@
 const WHATSAPP = 'TU-NUMERO';
 
 /* Mensaje por defecto al abrir el chat */
-const MENSAJE_WHATSAPP = 'Hola Sebas, quiero información sobre la asesoría SER';
+const MENSAJE_WHATSAPP = 'Hola, Sebas. Quiero información sobre la asesoría SER.';
 
 /* Arma el enlace de WhatsApp con un mensaje */
 function enlaceWhatsApp(mensaje) {
@@ -15,6 +15,6 @@ function enlaceWhatsApp(mensaje) {
 }
 
 /* Mostrar el logo en lugar de la palabra SER en toda la página.
-   true = logo · false = texto en letra Bungee */
+   true = logo · false = la palabra en texto (letra Montserrat) */
 const SER_COMO_LOGO = true;
 if (SER_COMO_LOGO) document.documentElement.classList.add('ser-logo');

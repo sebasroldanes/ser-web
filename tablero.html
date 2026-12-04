@@ -9,7 +9,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/config.js"></script>
   <link rel="stylesheet" href="css/tablero.css">
@@ -21,7 +21,7 @@
     <nav class="menu" aria-label="Principal">
       <a href="index.html">Inicio</a>
       <a href="index.html#planes">Planes</a>
-      <a href="#" data-whatsapp class="boton boton--rojo">Escríbeme</a>
+      <a href="#" data-whatsapp class="boton boton--rojo">Escríbeme por WhatsApp</a>
     </nav>
   </header>
 
@@ -39,7 +39,7 @@
         </div>
         <p id="perfil-error" class="error" hidden>Escribe tu nombre, tu peso actual y tu peso meta.</p>
         <button type="submit" class="boton boton--rojo" style="border: 0; cursor: pointer; font-size: 17px">Empezar mi transformación</button>
-        <p class="nota">Tu progreso se guarda en este celular o computador. Sebas lo revisa con tus check-ins antes de entregar cualquier premio.</p>
+        <p class="nota">Tu progreso se guarda en este dispositivo. Antes de entregar cualquier premio, Sebas lo verifica con tus reportes semanales.</p>
       </form>
     </section>
 
@@ -63,7 +63,7 @@
         <div class="panel resumen__puntos">
           <p class="texto-suave">Puntos <span class="marca">SER</span></p>
           <div class="puntos__numero" id="puntos">0</div>
-          <p class="nota">Entreno +10 · Comidas +10 · Agua +5 · Sueño +5 · Check-in +25 · Récord +15</p>
+          <p class="nota">Entrenamiento +10 · Comidas +10 · Agua +5 · Sueño +5 · Reporte semanal +25 · Récord +15</p>
         </div>
       </div>
 
@@ -80,19 +80,19 @@
       <div class="panel">
         <h2>Mi semana</h2>
         <div class="semana" id="semana"></div>
-        <p class="nota">Un día cuenta para la racha cuando cumples el entreno y las comidas. Cada semana tienes 1 día comodín: si fallas un día, tu racha no se rompe.</p>
+        <p class="nota">Un día suma a tu racha cuando cumples el entrenamiento y las comidas. Cada semana tienes un día comodín: si fallas un día, tu racha no se rompe.</p>
         <h2 id="dia-titulo">Tareas de hoy</h2>
         <div class="tareas" id="tareas"></div>
       </div>
 
-      <!-- Meta, check-in y récord -->
+      <!-- Meta, reporte semanal y récord -->
       <div class="fila">
         <div class="panel">
-          <h2>Mi meta</h2>
+          <h2>Mi meta de peso</h2>
           <div class="barra" role="presentation"><div class="barra__relleno" id="meta-barra"></div></div>
           <p class="texto" id="meta-texto"></p>
           <form id="form-checkin" class="mini-form" novalidate>
-            <label class="campo">Check-in semanal: peso de hoy (kg)<input type="number" id="checkin-peso" inputmode="decimal" placeholder="80"></label>
+            <label class="campo">Reporte semanal: tu peso de hoy (kg)<input type="number" id="checkin-peso" inputmode="decimal" placeholder="80"></label>
             <button type="submit" class="boton boton--rojo">Enviar +25</button>
           </form>
         </div>
@@ -116,7 +116,7 @@
       <!-- Premios -->
       <div class="panel">
         <h2>Premios</h2>
-        <p class="texto-suave">Cuando desbloqueas un premio, tócalo para reclamarlo por WhatsApp. Sebas confirma tu progreso con tus check-ins.</p>
+        <p class="texto-suave">Cuando desbloquees un premio, toca «Reclamar» para pedirlo por WhatsApp. Sebas confirmará tu progreso con tus reportes semanales.</p>
         <ul class="premios" id="premios"></ul>
       </div>
 
