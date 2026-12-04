@@ -397,7 +397,7 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 760px) {
   .menu a:not(.boton) { display: none; }  /* en celular solo queda el botón principal */
   .cabecera { flex-wrap: nowrap; }
-  .menu .boton { padding: 10px 16px; font-size: 14px; }
+  .menu .boton { padding: 10px 16px; font-size: 14px; white-space: nowrap; }
 }
 
 /* ---------- 20. Valoración gratuita ---------- */

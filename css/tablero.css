@@ -180,3 +180,13 @@
   .llama, .aviso-celebracion.visible { animation: none; }
   .aviso-celebracion.visible { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* Acceso con cuenta */
+.boton--blanco { display: flex; align-items: center; justify-content: center; gap: 12px; background: #fff; color: #1F1F1F; border: 0; cursor: pointer; font-family: var(--fuente-texto); font-size: 16px; font-weight: 600; padding: 14px 20px; border-radius: 10px; }
+.boton--blanco:hover { background: #EDEDED; }
+.separador { display: flex; align-items: center; gap: 12px; color: var(--gris-medio); font-size: 13px; }
+.separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: var(--borde); }
+.campos-acceso { display: flex; flex-direction: column; gap: 14px; }
+.campos-acceso .boton { border: 0; cursor: pointer; font-family: var(--fuente-texto); font-size: 16px; padding: 14px 22px; }
+.campos-acceso .boton--borde { background: none; border: 1px solid #52525B; }
+.cuenta-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--gris); padding-top: 4px; padding-bottom: 4px; max-width: 980px; }

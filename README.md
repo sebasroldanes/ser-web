@@ -7,8 +7,13 @@ Página web de las asesorías fitness online de **Sebastián Roldán Espinosa**:
 ```
 index.html        → contenido de la página
 css/styles.css    → colores, letras y diseño (los colores de marca están arriba, en :root)
+coach.html        → panel privado del coach (progreso de todos los clientes)
 tablero.html      → Mi tablero SER: racha, puntos, niveles, insignias y premios
 css/tablero.css   → estilos del tablero
+js/reglas.js      → reglas del juego compartidas: puntos, niveles, insignias y premios
+js/nube.js        → cuentas en la nube con Firebase (inicio de sesión y guardado)
+js/coach.js       → lógica del panel del coach
+firestore.rules   → reglas de seguridad para pegar en Firebase
 js/config.js      → número de WhatsApp (se cambia aquí)
 js/main.js        → WhatsApp, calculadora de macros y comparador antes/después
 js/valoracion.js  → formulario de valoración gratuita (reglas del plan sugerido arriba del archivo)
@@ -31,3 +36,12 @@ Abre `index.html` con doble clic en cualquier navegador. No necesita instalar na
 ## Publicación
 
 Se publica gratis con **GitHub Pages**: Settings → Pages → Branch `main` / carpeta `/ (root)` → Save.
+
+## Cuentas en la nube (Firebase)
+
+1. En console.firebase.google.com crea un proyecto y registra una app web.
+2. Authentication → Método de acceso: activa **Google** y **Correo/contraseña**.
+3. Authentication → Configuración → Dominios autorizados: agrega `sebasroldanes.github.io`.
+4. Firestore Database → Crear base de datos (modo producción).
+5. Firestore → Reglas: pega `firestore.rules` con el correo del coach y publica.
+6. Pega el `firebaseConfig` en `FIREBASE_CONFIG` y el correo en `CORREO_COACH` (js/config.js).

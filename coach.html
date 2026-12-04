@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del coach | SER</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0E0E10">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
+  <link rel="stylesheet" href="css/tablero.css">
+  <link rel="stylesheet" href="css/coach.css">
+</head>
+<body>
+
+  <header class="contenedor cabecera">
+    <a href="index.html" class="logo" aria-label="SER, volver al inicio"><img src="img/logo-ser.png" alt="SER" width="640" height="256"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="tablero.html">Mi tablero</a>
+    </nav>
+  </header>
+
+  <main class="coach contenedor">
+    <!-- Falta configurar Firebase -->
+    <section id="coach-sin-config" class="panel" hidden>
+      <h1 class="titulo">Panel del coach</h1>
+      <p class="texto">Las cuentas en la nube todavía no están activadas. Cuando se configure Firebase en <code>js/config.js</code>, aquí verás el progreso de todos tus clientes.</p>
+    </section>
+
+    <!-- Acceso -->
+    <section id="coach-acceso" class="panel coach__acceso" hidden>
+      <p class="etiqueta">Solo para el coach</p>
+      <h1 class="titulo">Panel del coach</h1>
+      <p class="texto">Entra con tu cuenta de Google para ver el progreso de tus clientes.</p>
+      <button type="button" id="coach-google" class="boton boton--blanco">Entrar con Google</button>
+      <p id="coach-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <!-- Sin permiso -->
+    <section id="coach-sin-permiso" class="panel" hidden>
+      <h1 class="titulo">Sin acceso</h1>
+      <p class="texto">La cuenta <strong id="coach-otro-correo"></strong> no tiene permiso para ver este panel. Si eres cliente, entra a <a href="tablero.html">Mi tablero</a>.</p>
+      <button type="button" class="boton--texto" data-salir>Cerrar sesión</button>
+    </section>
+
+    <!-- Panel -->
+    <section id="coach-panel" hidden>
+      <div class="coach__cabeza">
+        <div>
+          <p class="etiqueta">Panel del coach</p>
+          <h1 class="titulo">Mis clientes</h1>
+          <p class="texto-suave">Sesión: <span id="coach-correo"></span> · <span id="coach-estado"></span></p>
+        </div>
+        <div class="acciones">
+          <button type="button" id="coach-actualizar" class="boton boton--rojo">Actualizar</button>
+          <button type="button" class="boton--texto" data-salir>Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="panel kpi"><span class="kpi__numero" id="k-clientes">0</span><span class="texto-suave">Clientes con cuenta</span></div>
+        <div class="panel kpi kpi--alerta"><span class="kpi__numero" id="k-riesgo">0</span><span class="texto-suave">Sin marcar tareas hace 3 días o más</span></div>
+        <div class="panel kpi"><span class="kpi__numero" id="k-racha">0</span><span class="texto-suave">Racha promedio (días)</span></div>
+        <div class="panel kpi"><span class="kpi__numero" id="k-semana">0 %</span><span class="texto-suave">Cumplimiento promedio, últimos 7 días</span></div>
+      </div>
+
+      <div class="tabla-caja">
+        <table class="tabla-clientes">
+          <thead>
+            <tr><th>Cliente</th><th>Nivel</th><th>Racha</th><th>Últimos 7 días</th><th>Última actividad</th><th>Peso: inicio → hoy → meta</th></tr>
+          </thead>
+          <tbody id="coach-filas"></tbody>
+        </table>
+      </div>
+      <p class="nota">Los clientes que llevan 3 días o más sin marcar tareas aparecen primero, marcados en rojo: son los que conviene contactar hoy.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© <span id="anio">2026</span> <span class="marca">SER</span> · Panel privado del coach</p>
+    </div>
+  </footer>
+
+  <script src="js/reglas.js"></script>
+  <script src="js/nube.js"></script>
+  <script src="js/coach.js"></script>
+</body>
+</html>

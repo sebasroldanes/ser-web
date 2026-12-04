@@ -18,3 +18,14 @@ function enlaceWhatsApp(mensaje) {
    true = logo · false = la palabra en texto (letra Montserrat) */
 const SER_COMO_LOGO = true;
 if (SER_COMO_LOGO) document.documentElement.classList.add('ser-logo');
+
+/* ---------- Cuentas en la nube (Firebase) ----------
+   Pega aquí la configuración de tu proyecto de Firebase
+   (Configuración del proyecto → Tus apps → Web → firebaseConfig).
+   Estos datos son públicos por diseño: la seguridad la dan las
+   reglas de Firestore (archivo firestore.rules).
+   Mientras esté en null, el tablero guarda todo solo en el dispositivo. */
+const FIREBASE_CONFIG = null;
+
+/* Correo de Google con el que Sebas entra al panel del coach */
+const CORREO_COACH = '';

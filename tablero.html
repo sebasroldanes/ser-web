@@ -26,6 +26,36 @@
   </header>
 
   <main>
+    <!-- ===== ACCESO (cuando hay cuentas en la nube) ===== -->
+    <section id="acceso" class="bienvenida" hidden>
+      <p class="etiqueta">Mi tablero <span class="marca">SER</span></p>
+      <h1 class="titulo">Entra a tu <span class="rojo">cuenta</span></h1>
+      <p class="texto">Tu progreso queda guardado en tu cuenta: puedes verlo desde cualquier celular o computador, y Sebas puede acompañarte con tus datos reales.</p>
+      <div class="panel">
+        <button type="button" id="entrar-google" class="boton boton--blanco">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+          Continuar con Google
+        </button>
+        <p class="separador"><span>o con tu correo</span></p>
+        <form id="form-acceso" class="campos-acceso" novalidate>
+          <label class="campo">Correo<input type="email" id="acceso-correo" autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
+          <label class="campo">Contraseña<input type="password" id="acceso-clave" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></label>
+          <div class="acciones">
+            <button type="submit" id="entrar-correo" class="boton boton--rojo">Entrar</button>
+            <button type="submit" id="crear-cuenta" class="boton boton--borde">Crear cuenta</button>
+          </div>
+          <button type="button" id="olvide-clave" class="boton--texto">Olvidé mi contraseña</button>
+        </form>
+        <p id="acceso-error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- ===== BARRA DE CUENTA ===== -->
+    <div id="cuenta" class="cuenta-barra contenedor" hidden>
+      <span>Sesión iniciada como <strong id="cuenta-correo"></strong></span>
+      <span id="nube-estado" class="texto-suave" aria-live="polite"></span>
+      <button type="button" id="salir" class="boton--texto">Cerrar sesión</button>
+    </div>
     <!-- ===== BIENVENIDA (primera vez) ===== -->
     <section id="bienvenida" class="bienvenida" hidden>
       <p class="etiqueta">Mi tablero <span class="marca">SER</span></p>
@@ -37,6 +67,10 @@
           <label class="campo">Peso actual (kg)<input type="number" id="perfil-peso" inputmode="decimal" placeholder="85"></label>
           <label class="campo">Peso meta (kg)<input type="number" id="perfil-meta" inputmode="decimal" placeholder="75"></label>
         </div>
+        <label class="autorizacion">
+          <input type="checkbox" id="perfil-autorizo">
+          <span>Autorizo a Sebastián Roldán Espinosa a guardar y usar mis datos, incluidos los relacionados con mi salud, únicamente para acompañar mi plan SER. Puedo pedir que los elimine en cualquier momento.</span>
+        </label>
         <p id="perfil-error" class="error" hidden>Escribe tu nombre, tu peso actual y tu peso meta.</p>
         <button type="submit" class="boton boton--rojo" style="border: 0; cursor: pointer; font-size: 17px">Empezar mi transformación</button>
         <p class="nota">Tu progreso se guarda en este dispositivo. Antes de entregar cualquier premio, Sebas lo verifica con tus reportes semanales.</p>
@@ -141,6 +175,8 @@
   </a>
 
   <script src="js/main.js"></script>
+  <script src="js/reglas.js"></script>
+  <script src="js/nube.js"></script>
   <script src="js/tablero.js"></script>
 </body>
 </html>

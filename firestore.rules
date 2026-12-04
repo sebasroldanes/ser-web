@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// ==========================================================
+// SER — Reglas de seguridad de Firestore
+// Cada cliente solo puede leer y escribir SU propio tablero.
+// El coach (correo verificado de Google) puede leer todos.
+// Antes de publicar: cambia CORREO_DEL_COACH por el correo
+// de Google de Sebas (el mismo de CORREO_COACH en js/config.js).
+// ==========================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esCoach() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'CORREO_DEL_COACH';
+    }
+
+    function esDueno(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function tableroValido() {
+      return request.resource.data.keys().hasOnly(
+        ['perfil', 'dias', 'checkins', 'records', 'vistas', 'email', 'actualizado', 'autorizacion', 'uid']
+      );
+    }
+
+    match /tableros/{uid} {
+      allow read: if esDueno(uid) || esCoach();
+      allow create, update: if esDueno(uid) && tableroValido();
+      allow delete: if esDueno(uid);
+    }
+
+    // Todo lo demás queda cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

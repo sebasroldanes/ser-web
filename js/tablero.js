@@ -1,54 +1,16 @@
 /* ==========================================================
    SER — Mi tablero: racha, puntos, niveles, meta, insignias y premios
-   Versión 1: los datos se guardan en el navegador de cada persona.
+   Versión 2: con cuentas en la nube (si Firebase está configurado).
    ========================================================== */
 
-/* ---------- REGLAS DEL JUEGO (puedes cambiarlas aquí) ---------- */
-const TAREAS = [
-  { id: 'entreno', nombre: 'Cumplí mi entrenamiento', detalle: 'O mi descanso programado', puntos: 10, icono: '🏋️' },
-  { id: 'comidas', nombre: 'Cumplí mis comidas', detalle: 'Según mi plan de alimentación', puntos: 10, icono: '🍽️' },
-  { id: 'agua',    nombre: 'Tomé mi agua',      detalle: 'Los litros que indica mi plan', puntos: 5,  icono: '💧' },
-  { id: 'sueno',   nombre: 'Dormí bien',        detalle: 'Siete horas o más',                puntos: 5,  icono: '😴' },
-];
-const PUNTOS_CHECKIN = 25;
-const PUNTOS_RECORD = 15;
-const HORA_MADRUGADOR = 7; // entrenar antes de las 7:00 a. m.
-
-const NIVELES = [
-  { nombre: 'Novato',       desde: 0 },
-  { nombre: 'Constante',    desde: 100 },
-  { nombre: 'Disciplinado', desde: 300 },
-  { nombre: 'Guerrero',     desde: 600 },
-  { nombre: 'Atleta',       desde: 1000 },
-  { nombre: 'Competidor',   desde: 1600 },
-  { nombre: 'SER',          desde: 2500 }, // lo que sueñas ser
-];
-
-const INSIGNIAS = [
-  { id: 'semana',     icono: '📅', nombre: 'Primera semana',  meta: 'Siete días de racha' },
-  { id: 'racha30',    icono: '🔥', nombre: '30 días de racha', meta: '30 días seguidos cumpliendo tu plan' },
-  { id: 'madrugador', icono: '🌅', nombre: 'Madrugador',      meta: 'Entrenar antes de las 7:00 a. m.' },
-  { id: 'hidratado',  icono: '💧', nombre: 'Hidratado',       meta: 'Siete días seguidos cumpliendo con el agua' },
-  { id: 'record',     icono: '🏆', nombre: 'Récord personal', meta: 'Subir de peso en un ejercicio' },
-  { id: 'menos5',     icono: '⚖️', nombre: 'Primeros −5 kg',   meta: 'Bajar 5 kg desde tu peso inicial' },
-  { id: 'checkins',   icono: '✅', nombre: 'Reporte perfecto', meta: 'Cuatro reportes semanales seguidos' },
-];
-
-const PREMIOS = [
-  { id: 'descuento',    nombre: 'Descuento en tu siguiente mensualidad', requisito: 'Llega al nivel Guerrero',
-    cumple: (e) => e.puntos >= 600 },
-  { id: 'camiseta',     nombre: 'Camiseta o gorra SER', requisito: 'Desbloquea la insignia «30 días de racha»',
-    cumple: (e) => e.insignias.racha30 },
-  { id: 'videollamada', nombre: 'Videollamada en vivo con Sebas', requisito: 'Llega al nivel Atleta',
-    cumple: (e) => e.puntos >= 1000 },
-  { id: 'atleta-mes',   nombre: 'Ser el «Atleta SER del mes»', requisito: 'Consigue la insignia «Reporte perfecto» y postúlate',
-    cumple: (e) => e.insignias.checkins },
-];
-
-/* ---------- GUARDADO ---------- */
+/* ---------- GUARDADO ----------
+   Siempre se guarda en el dispositivo. Si hay cuentas en la nube
+   (js/nube.js), además se guarda en la cuenta de la persona. */
 const CLAVE = 'ser-tablero-v1';
 const vacio = () => ({ perfil: null, dias: {}, checkins: [], records: [], vistas: [] });
 let datos = cargar();
+let usuario = null;          // usuario de la nube, si inició sesión
+let esperaNube = null;       // temporizador para no guardar en cada clic
 
 function cargar() {
   try { return { ...vacio(), ...JSON.parse(localStorage.getItem(CLAVE) || '{}') }; }
@@ -56,110 +18,34 @@ function cargar() {
 }
 function guardar() {
   try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* almacenamiento no disponible */ }
+  if (window.SERNube && usuario) {
+    clearTimeout(esperaNube);
+    esperaNube = setTimeout(() => {
+      window.SERNube.guardarTablero(usuario, datos)
+        .then(() => estadoNube('Progreso guardado en tu cuenta.'))
+        .catch(() => estadoNube('No se pudo guardar en la nube. Tu progreso sigue guardado en este dispositivo.'));
+    }, 800);
+  }
 }
-
-/* ---------- FECHAS ---------- */
-const aClave = (f) => `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
-const deClave = (c) => { const [a, m, d] = c.split('-').map(Number); return new Date(a, m - 1, d); };
-const sumarDias = (f, n) => { const r = new Date(f); r.setDate(r.getDate() + n); return r; };
-const hoy = () => aClave(new Date());
-const inicioSemana = (f) => { const d = (f.getDay() + 6) % 7; return aClave(sumarDias(f, -d)); }; // lunes
-const DIAS_CORTOS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+function estadoNube(texto) { const el = document.getElementById('nube-estado'); if (el) el.textContent = texto; }
 
 let diaSeleccionado = hoy();
-
-/* ---------- CÁLCULOS ---------- */
-const diaCumplido = (c) => !!(datos.dias[c] && datos.dias[c].entreno && datos.dias[c].comidas);
-
-/* Recorre los días desde el primero registrado hasta hoy.
-   Cada semana (lunes a domingo) tiene 1 día comodín: un día fallado no rompe la racha. */
-function calcularRachas() {
-  const claves = Object.keys(datos.dias).sort();
-  if (!claves.length) return { actual: 0, mejor: 0 };
-  let f = deClave(claves[0]);
-  const fin = new Date();
-  let actual = 0, mejor = 0;
-  const comodinUsado = {};
-  while (aClave(f) <= aClave(fin)) {
-    const c = aClave(f);
-    if (diaCumplido(c)) {
-      actual += 1;
-    } else if (c === hoy()) {
-      // hoy todavía no termina: no rompe la racha
-    } else if (!comodinUsado[inicioSemana(f)] && actual > 0) {
-      comodinUsado[inicioSemana(f)] = true; // se usa el comodín de esa semana
-    } else {
-      actual = 0;
-    }
-    mejor = Math.max(mejor, actual);
-    f = sumarDias(f, 1);
-  }
-  return { actual, mejor, comodinEstaSemana: !!comodinUsado[inicioSemana(new Date())] };
-}
-
-function mejorSerieAgua() {
-  const claves = Object.keys(datos.dias).sort();
-  let mejor = 0, serie = 0, anterior = null;
-  claves.forEach((c) => {
-    const seguido = anterior && aClave(sumarDias(deClave(anterior), 1)) === c;
-    serie = datos.dias[c].agua ? (seguido ? serie + 1 : 1) : 0;
-    mejor = Math.max(mejor, serie);
-    anterior = c;
-  });
-  return mejor;
-}
-
-function checkinsSeguidos() {
-  const lista = datos.checkins.map((x) => x.fecha).sort();
-  let mejor = lista.length ? 1 : 0, serie = mejor;
-  for (let i = 1; i < lista.length; i++) {
-    const dif = (deClave(lista[i]) - deClave(lista[i - 1])) / 86400000;
-    serie = dif >= 5 && dif <= 9 ? serie + 1 : 1;
-    mejor = Math.max(mejor, serie);
-  }
-  return mejor;
-}
-
-function pesoActual() {
-  const lista = [...datos.checkins].sort((a, b) => a.fecha.localeCompare(b.fecha));
-  return lista.length ? lista[lista.length - 1].peso : (datos.perfil ? datos.perfil.pesoInicial : null);
-}
-
-function calcularEstado() {
-  let puntos = 0;
-  Object.values(datos.dias).forEach((d) => TAREAS.forEach((t) => { if (d[t.id]) puntos += t.puntos; }));
-  puntos += datos.checkins.length * PUNTOS_CHECKIN + datos.records.length * PUNTOS_RECORD;
-
-  const rachas = calcularRachas();
-  const p = datos.perfil;
-  const actual = pesoActual();
-  const insignias = {
-    semana: rachas.mejor >= 7,
-    racha30: rachas.mejor >= 30,
-    madrugador: Object.values(datos.dias).some((d) => d.madrugador),
-    hidratado: mejorSerieAgua() >= 7,
-    record: datos.records.length > 0,
-    menos5: !!(p && actual != null && p.pesoInicial - actual >= 5),
-    checkins: checkinsSeguidos() >= 4,
-  };
-
-  let i = 0;
-  while (i + 1 < NIVELES.length && puntos >= NIVELES[i + 1].desde) i++;
-  const nivel = NIVELES[i], siguiente = NIVELES[i + 1] || null;
-
-  return { puntos, rachas, insignias, nivel, nivelIndice: i, siguiente, pesoActual: actual };
-}
 
 /* ---------- PANTALLA ---------- */
 const $ = (id) => document.getElementById(id);
 
 function pintar() {
   const tienePerfil = !!datos.perfil;
+  const pideCuenta = !!window.SERNube && !usuario;
+  $('acceso').hidden = !pideCuenta;
+  $('cuenta').hidden = !usuario;
+  if (usuario) $('cuenta-correo').textContent = usuario.email || '';
+  if (pideCuenta) { $('bienvenida').hidden = true; $('tablero').hidden = true; return; }
   $('bienvenida').hidden = tienePerfil;
   $('tablero').hidden = !tienePerfil;
   if (!tienePerfil) return;
 
-  const e = calcularEstado();
+  const e = calcularEstado(datos);
 
   // Encabezado
   $('saludo').textContent = `Hola, ${datos.perfil.nombre}`;
@@ -196,11 +82,11 @@ function pintar() {
   $('semana').innerHTML = dias.map((c) => {
     const f = deClave(c), d = datos.dias[c] || {};
     const marcadas = TAREAS.filter((t) => d[t.id]).length;
-    const clase = diaCumplido(c) ? 'cumplido' : marcadas ? 'parcial' : '';
+    const clase = diaCumplido(datos, c) ? 'cumplido' : marcadas ? 'parcial' : '';
     return `<button type="button" class="dia ${clase} ${c === diaSeleccionado ? 'seleccionado' : ''}" data-dia="${c}" aria-pressed="${c === diaSeleccionado}">
       <span class="dia__nombre">${c === hoy() ? 'Hoy' : DIAS_CORTOS[f.getDay()]}</span>
       <span class="dia__numero">${f.getDate()}</span>
-      <span class="dia__estado" aria-hidden="true">${diaCumplido(c) ? '🔥' : marcadas ? '•' : ''}</span>
+      <span class="dia__estado" aria-hidden="true">${diaCumplido(datos, c) ? '🔥' : marcadas ? '•' : ''}</span>
     </button>`;
   }).join('');
 
@@ -272,10 +158,17 @@ function configurar() {
     const pesoInicial = parseFloat($('perfil-peso').value);
     const pesoMeta = parseFloat($('perfil-meta').value);
     if (!nombre || !(pesoInicial > 30) || !(pesoMeta > 30)) {
+      $('perfil-error').textContent = 'Escribe tu nombre, tu peso actual y tu peso meta.';
+      $('perfil-error').hidden = false;
+      return;
+    }
+    if (!$('perfil-autorizo').checked) {
+      $('perfil-error').textContent = 'Para empezar, necesito tu autorización para guardar tus datos.';
       $('perfil-error').hidden = false;
       return;
     }
     datos.perfil = { nombre, pesoInicial, pesoMeta, inicio: hoy() };
+    datos.autorizacion = { fecha: new Date().toISOString(), texto: 'Autoriza el uso de sus datos, incluidos los de salud, para acompañar su plan SER.' };
     guardar();
     pintar();
     celebrar('¡Te damos la bienvenida a SER! Tu transformación empieza hoy.');
@@ -327,7 +220,7 @@ function configurar() {
   });
 
   $('enviar-sebas').addEventListener('click', () => {
-    const e = calcularEstado();
+    const e = calcularEstado(datos);
     const ganadas = INSIGNIAS.filter((i) => e.insignias[i.id]).map((i) => i.nombre).join(', ') || 'ninguna todavía';
     const msg = `Hola, Sebas. Este es mi tablero SER. Nombre: ${datos.perfil.nombre}. Nivel: ${e.nivel.nombre}. ` +
       `Puntos: ${e.puntos}. Racha: ${e.rachas.actual} días (mejor racha: ${e.rachas.mejor}). Peso actual: ${fmt(e.pesoActual)} kg. Insignias: ${ganadas}.`;
@@ -342,6 +235,7 @@ function configurar() {
       return;
     }
     datos = vacio();
+    if (usuario) datos.autorizacion = cargar().autorizacion || null;
     guardar();
     diaSeleccionado = hoy();
     pintar();
@@ -350,4 +244,61 @@ function configurar() {
   $('anio').textContent = new Date().getFullYear();
 }
 
-document.addEventListener('DOMContentLoaded', () => { configurar(); pintar(); });
+/* ---------- CUENTAS EN LA NUBE ---------- */
+function configurarCuentas() {
+  const N = window.SERNube;
+  if (!N) return;
+  const errorAcceso = (t) => { $('acceso-error').textContent = t; $('acceso-error').hidden = !t; };
+
+  $('entrar-google').addEventListener('click', () => {
+    errorAcceso('');
+    N.entrarConGoogle().catch((e) => errorAcceso(N.traducir(e)));
+  });
+  $('form-acceso').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const correo = $('acceso-correo').value.trim(), clave = $('acceso-clave').value;
+    const accion = ev.submitter && ev.submitter.id === 'crear-cuenta' ? 'crear' : 'entrar';
+    errorAcceso('');
+    (accion === 'crear' ? N.crearCuenta(correo, clave) : N.entrarConCorreo(correo, clave))
+      .catch((e) => errorAcceso(N.traducir(e)));
+  });
+  $('olvide-clave').addEventListener('click', () => {
+    const correo = $('acceso-correo').value.trim();
+    if (!correo) { errorAcceso('Escribe tu correo y vuelve a tocar «Olvidé mi contraseña».'); return; }
+    N.recuperarClave(correo)
+      .then(() => errorAcceso('Te enviamos un correo para crear una nueva contraseña.'))
+      .catch((e) => errorAcceso(N.traducir(e)));
+  });
+  $('salir').addEventListener('click', () => N.salir().then(() => {
+    try { localStorage.removeItem(CLAVE); } catch (e) { /* sin almacenamiento */ }
+    datos = vacio();
+    pintar();
+  }));
+
+  N.alCambiarUsuario(async (u) => {
+    usuario = u;
+    if (!u) { datos = cargar(); pintar(); return; }
+    estadoNube('Cargando tu progreso…');
+    try {
+      const enNube = await N.leerTablero(u.uid);
+      if (enNube) {
+        delete enNube.actualizado; delete enNube.email;
+        datos = { ...vacio(), ...enNube, uid: u.uid };
+        try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* sin almacenamiento */ }
+        estadoNube('Progreso sincronizado con tu cuenta.');
+      } else if (datos.perfil && (!datos.uid || datos.uid === u.uid)) {
+        datos.uid = u.uid;
+        guardar(); // primera vez: sube lo que ya tenía en este dispositivo
+      } else if (datos.uid && datos.uid !== u.uid) {
+        datos = { ...vacio(), uid: u.uid }; // el dispositivo tenía datos de otra cuenta
+      } else {
+        estadoNube('');
+      }
+    } catch (e) {
+      estadoNube('No se pudo cargar tu progreso de la nube. Revisa tu conexión.');
+    }
+    pintar();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => { configurar(); configurarCuentas(); pintar(); });
