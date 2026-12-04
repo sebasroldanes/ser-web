@@ -34,5 +34,4 @@ const FIREBASE_CONFIG = {
   appId: '1:313972680879:web:0c1af2bcb785d222880c5a',
 };
 
-/* Correo de Google con el que Sebas entra al panel del coach */
-const CORREO_COACH = '';
+/* El correo del coach NO va aquí: está solo en las reglas de Firestore (privadas). */

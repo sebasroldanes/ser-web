@@ -44,4 +44,4 @@ Se publica gratis con **GitHub Pages**: Settings → Pages → Branch `main` / c
 3. Authentication → Configuración → Dominios autorizados: agrega `sebasroldanes.github.io`.
 4. Firestore Database → Crear base de datos (modo producción).
 5. Firestore → Reglas: pega `firestore.rules` con el correo del coach y publica.
-6. Pega el `firebaseConfig` en `FIREBASE_CONFIG` y el correo en `CORREO_COACH` (js/config.js).
+6. Pega el `firebaseConfig` en `FIREBASE_CONFIG` (js/config.js). El correo del coach va solo en las reglas de Firestore.

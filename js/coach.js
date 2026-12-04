@@ -1,8 +1,8 @@
 /* ==========================================================
    SER — Panel del coach
    Sebas entra con su cuenta de Google y ve el progreso
-   de todos sus clientes. Solo funciona con el correo de
-   CORREO_COACH (js/config.js) y con las reglas de Firestore.
+   de todos sus clientes. Solo funciona con el
+   correo autorizado en las reglas de Firestore (privadas).
    ========================================================== */
 
 (function () {
@@ -89,12 +89,8 @@
 
     N.alCambiarUsuario((u) => {
       if (!u) { mostrar('coach-acceso'); return; }
-      const correo = (u.email || '').toLowerCase();
-      if (!CORREO_COACH || correo !== CORREO_COACH.toLowerCase()) {
-        $('coach-otro-correo').textContent = u.email || '';
-        mostrar('coach-sin-permiso');
-        return;
-      }
+      // El permiso lo deciden las reglas de Firestore: si la cuenta no es la del coach, la lectura se rechaza.
+      $('coach-otro-correo').textContent = u.email || '';
       $('coach-correo').textContent = u.email;
       mostrar('coach-panel');
       cargarPanel();
