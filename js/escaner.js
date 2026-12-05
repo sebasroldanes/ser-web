@@ -164,7 +164,7 @@
         estado(`Listo. Confianza de la estimación: ${confianza}. Ajusta los gramos si algo no coincide con tu plato.`);
         pintarResultado();
       } catch (e) {
-        const codigo = String((e && (e.code || e.message)) || '');
+        const codigo = String((e && ((e.code || '') + ' ' + (e.message || ''))) || '');
         if (/api-not-enabled|not.?enabled|SERVICE_DISABLED|PERMISSION_DENIED|403/i.test(codigo)) {
           estado('El escáner todavía no está activado en Firebase. Avísale a Sebas.');
         } else if (/quota|429|RESOURCE_EXHAUSTED/i.test(codigo)) {
@@ -176,7 +176,8 @@
         const detalle = document.createElement('small');
         detalle.className = 'nota';
         detalle.style.display = 'block';
-        detalle.textContent = 'Detalle técnico: ' + codigo.slice(0, 300);
+        const st = e && e.customErrorData ? ` [${e.customErrorData.status || ''} ${e.customErrorData.statusText || ''}]` : '';
+        detalle.textContent = 'Detalle técnico: ' + ((e && e.code) || '') + st + ' — ' + String((e && e.message) || '').slice(0, 400);
         $('plato-estado').appendChild(detalle);
       } finally {
         ocupado = false;
