@@ -167,6 +167,8 @@
         const codigo = String((e && ((e.code || '') + ' ' + (e.message || ''))) || '');
         if (/api-not-enabled|not.?enabled|SERVICE_DISABLED|PERMISSION_DENIED|403/i.test(codigo)) {
           estado('El escáner todavía no está activado en Firebase. Avísale a Sebas.');
+        } else if (/App Check/i.test(codigo)) {
+          estado('El escáner está en mantenimiento por seguridad. Vuelve a intentarlo más tarde.');
         } else if (/quota|429|RESOURCE_EXHAUSTED/i.test(codigo)) {
           estado('Hay muchas consultas en este momento. Intenta de nuevo en un minuto.');
         } else {

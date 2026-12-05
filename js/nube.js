@@ -31,7 +31,9 @@ window.SERNube = (function () {
       if (typeof RECAPTCHA_SITE_KEY !== 'undefined' && RECAPTCHA_SITE_KEY) {
         const AC = await import(`${base}firebase-app-check.js`);
         AC.initializeAppCheck(aplicacion, {
-          provider: new AC.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+          provider: (typeof RECAPTCHA_TIPO !== 'undefined' && RECAPTCHA_TIPO === 'v3')
+            ? new AC.ReCaptchaV3Provider(RECAPTCHA_SITE_KEY)
+            : new AC.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
           isTokenAutoRefreshEnabled: true,
         });
       }

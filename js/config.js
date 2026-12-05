@@ -40,5 +40,7 @@ const MODELO_IA = 'gemini-3.8-flash';
 /* Clave de reCAPTCHA Enterprise para App Check (protege la cuota de la IA).
    Se llena cuando se active App Check en Firebase. */
 const RECAPTCHA_SITE_KEY = '';
+/* 'enterprise' (reCAPTCHA Enterprise) o 'v3' (reCAPTCHA v3), según lo que se registró en App Check. */
+const RECAPTCHA_TIPO = 'enterprise';
 
 /* El correo del coach NO va aquí: está solo en las reglas de Firestore (privadas). */
