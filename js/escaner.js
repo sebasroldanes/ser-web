@@ -172,6 +172,12 @@
         } else {
           estado('No se pudo analizar la foto. Revisa tu conexión e inténtalo de nuevo.');
         }
+        console.error('[SER escáner]', e);
+        const detalle = document.createElement('small');
+        detalle.className = 'nota';
+        detalle.style.display = 'block';
+        detalle.textContent = 'Detalle técnico: ' + codigo.slice(0, 300);
+        $('plato-estado').appendChild(detalle);
       } finally {
         ocupado = false;
         $('plato-analizar').disabled = !imagen;
