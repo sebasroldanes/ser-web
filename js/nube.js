@@ -1,6 +1,7 @@
 /* ==========================================================
    SER — Conexión con la nube (Firebase)
-   Inicio de sesión (Google o correo) y guardado del tablero.
+   Inicio de sesión (Google o correo), guardado del tablero y
+   análisis de fotos de comida con inteligencia artificial.
    Si FIREBASE_CONFIG está vacío en js/config.js, la página
    funciona como antes: todo se guarda solo en el dispositivo.
    ========================================================== */
@@ -8,7 +9,7 @@
 window.SERNube = (function () {
   if (typeof FIREBASE_CONFIG === 'undefined' || !FIREBASE_CONFIG || !FIREBASE_CONFIG.apiKey) return null;
 
-  const VERSION = '10.12.2';
+  const VERSION = '13.4.0';
   const base = `https://www.gstatic.com/firebasejs/${VERSION}/`;
 
   const listo = Promise.all([
@@ -19,8 +20,44 @@ window.SERNube = (function () {
     const aplicacion = app.initializeApp(FIREBASE_CONFIG);
     const auth = A.getAuth(aplicacion);
     auth.languageCode = 'es';
-    return { auth, A, db: F.getFirestore(aplicacion), F };
+    return { aplicacion, auth, A, db: F.getFirestore(aplicacion), F };
   });
+
+  /* Inteligencia artificial (se carga solo cuando alguien escanea un plato) */
+  let ia = null;
+  function cargarIA() {
+    if (ia) return ia;
+    ia = listo.then(async ({ aplicacion }) => {
+      if (typeof RECAPTCHA_SITE_KEY !== 'undefined' && RECAPTCHA_SITE_KEY) {
+        const AC = await import(`${base}firebase-app-check.js`);
+        AC.initializeAppCheck(aplicacion, {
+          provider: new AC.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+          isTokenAutoRefreshEnabled: true,
+        });
+      }
+      const AI = await import(`${base}firebase-ai.js`);
+      const motor = AI.getAI(aplicacion, { backend: new AI.GoogleAIBackend() });
+      return AI.getGenerativeModel(motor, {
+        model: (typeof MODELO_IA !== 'undefined' && MODELO_IA) || 'gemini-3.8-flash',
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+      });
+    });
+    ia.catch(() => { ia = null; });
+    return ia;
+  }
+
+  const INSTRUCCIONES_PLATO = `Eres el asistente de nutrición de SER, una asesoría fitness en Colombia.
+Analiza la foto de una comida. Identifica cada alimento visible y estima su porción en gramos,
+usando como referencia el tamaño del plato, los cubiertos y las manos si aparecen.
+Ten en cuenta comidas típicas de Colombia (arepa, arroz, fríjoles, plátano, papa, yuca, huevo, carne, pollo, aguacate, etc.)
+y los aceites o salsas que se ven, porque suelen olvidarse.
+Para cada alimento calcula calorías (kcal), proteína, carbohidratos y grasas en gramos.
+Responde SOLO con JSON con esta forma exacta:
+{"es_comida": true, "descripcion": "frase corta en español", "confianza": "alta" | "media" | "baja",
+ "alimentos": [{"nombre": "en español", "gramos": 0, "kcal": 0, "proteina": 0, "carbohidratos": 0, "grasas": 0}],
+ "consejo": "una frase corta, positiva y práctica en español"}
+Si la foto no muestra comida, responde {"es_comida": false, "alimentos": []}.
+Usa números enteros. No inventes alimentos que no se ven.`;
 
   /* Mensajes de error en español */
   const ERRORES = {
@@ -63,6 +100,16 @@ window.SERNube = (function () {
         email: usuario.email || '',
         actualizado: F.serverTimestamp(),
       });
+    },
+    /* Analiza la foto de un plato. imagen = { data: base64, mimeType }. nota = texto opcional del cliente. */
+    async analizarPlato(imagen, nota) {
+      const modelo = await cargarIA();
+      const partes = [INSTRUCCIONES_PLATO];
+      if (nota) partes.push(`Nota del cliente sobre el plato: ${nota}`);
+      partes.push({ inlineData: { data: imagen.data, mimeType: imagen.mimeType } });
+      const r = await modelo.generateContent(partes);
+      const texto = r.response.text().replace(/^```(?:json)?|```$/g, '').trim();
+      return JSON.parse(texto);
     },
     async todosLosTableros() {
       const { db, F } = await listo;

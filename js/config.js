@@ -34,4 +34,11 @@ const FIREBASE_CONFIG = {
   appId: '1:313972680879:web:0c1af2bcb785d222880c5a',
 };
 
+/* Modelo de inteligencia artificial para analizar fotos de comida */
+const MODELO_IA = 'gemini-3.8-flash';
+
+/* Clave de reCAPTCHA Enterprise para App Check (protege la cuota de la IA).
+   Se llena cuando se active App Check en Firebase. */
+const RECAPTCHA_SITE_KEY = '';
+
 /* El correo del coach NO va aquí: está solo en las reglas de Firestore (privadas). */

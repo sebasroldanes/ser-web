@@ -119,6 +119,55 @@
         <div class="tareas" id="tareas"></div>
       </div>
 
+      <!-- Escáner de platos con inteligencia artificial -->
+      <div class="panel" id="escaner" hidden>
+        <h2>Escanear mi plato</h2>
+        <p class="texto-suave">Tómale una foto a tu comida y la inteligencia artificial estima sus calorías y macronutrientes. Revisa las porciones antes de guardar: es una estimación, y tú conoces mejor tu plato.</p>
+
+        <div class="escaner__fila">
+          <label class="boton boton--rojo escaner__foto">
+            <input type="file" id="plato-foto" accept="image/*" capture="environment">
+            Tomar o subir foto
+          </label>
+          <img id="plato-vista" class="escaner__vista" alt="Foto del plato" hidden>
+        </div>
+        <label class="campo">¿Algo que la foto no muestre? (opcional)
+          <input type="text" id="plato-nota" maxlength="140" placeholder="Ej.: el arroz tiene aceite, son 2 huevos">
+        </label>
+        <button type="button" id="plato-analizar" class="boton boton--rojo escaner__boton" disabled>Analizar mi plato</button>
+        <p id="plato-estado" class="texto-suave" aria-live="polite"></p>
+
+        <div id="plato-resultado" hidden>
+          <p class="escaner__descripcion" id="plato-descripcion"></p>
+          <div class="tabla-caja">
+            <table class="tabla-plato">
+              <thead><tr><th>Alimento</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th><span class="sr-only">Quitar</span></th></tr></thead>
+              <tbody id="plato-filas"></tbody>
+              <tfoot><tr><th>Total</th><th id="pt-kcal">0</th><th id="pt-p">0</th><th id="pt-c">0</th><th id="pt-g">0</th><th></th></tr></tfoot>
+            </table>
+          </div>
+          <p class="nota">P = proteína, C = carbohidratos, G = grasas, en gramos.</p>
+          <p class="nota" id="plato-consejo"></p>
+          <div class="acciones">
+            <button type="button" id="plato-guardar" class="boton boton--rojo escaner__boton">Guardar en mi día</button>
+            <button type="button" id="plato-descartar" class="boton--texto">Descartar</button>
+          </div>
+        </div>
+
+        <div class="escaner__dia">
+          <h3 id="dia-comidas-titulo">Lo que he comido hoy</h3>
+          <div id="dia-meta-caja">
+            <div class="barra" role="presentation"><div class="barra__relleno" id="dia-kcal-barra"></div></div>
+            <p class="texto" id="dia-kcal-texto"></p>
+          </div>
+          <ul class="historial" id="dia-comidas"></ul>
+          <form id="form-meta-kcal" class="mini-form" novalidate>
+            <label class="campo">Mi meta diaria de calorías (la que te dio Sebas)<input type="number" id="meta-kcal" inputmode="numeric" placeholder="2200"></label>
+            <button type="submit" class="boton boton--borde">Guardar meta</button>
+          </form>
+        </div>
+      </div>
+
       <!-- Meta, reporte semanal y récord -->
       <div class="fila">
         <div class="panel">
@@ -178,5 +227,6 @@
   <script src="js/reglas.js"></script>
   <script src="js/nube.js"></script>
   <script src="js/tablero.js"></script>
+  <script src="js/escaner.js"></script>
 </body>
 </html>

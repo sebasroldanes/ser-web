@@ -190,3 +190,33 @@
 .campos-acceso .boton { border: 0; cursor: pointer; font-family: var(--fuente-texto); font-size: 16px; padding: 14px 22px; }
 .campos-acceso .boton--borde { background: none; border: 1px solid #52525B; }
 .cuenta-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--gris); padding-top: 4px; padding-bottom: 4px; max-width: 980px; }
+
+/* Escáner de platos */
+.escaner__fila { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.escaner__foto { position: relative; cursor: pointer; padding: 14px 22px; }
+.escaner__foto input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.escaner__vista { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; border: 1px solid var(--borde); }
+.escaner__boton { border: 0; cursor: pointer; font-family: var(--fuente-texto); font-size: 16px; padding: 14px 22px; align-self: flex-start; }
+.escaner__boton:disabled { opacity: .45; cursor: not-allowed; }
+.escaner__descripcion { font-weight: 600; color: #fff; }
+.escaner__dia { border-top: 1px solid var(--borde); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.escaner__dia h3 { margin: 0; font-size: 18px; }
+.tabla-caja { overflow-x: auto; border: 1px solid var(--borde); border-radius: 12px; }
+.tabla-plato { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla-plato th, .tabla-plato td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--borde); }
+.tabla-plato th:first-child, .tabla-plato td:first-child { text-align: left; }
+.tabla-plato thead th { font-size: 12px; color: var(--gris-medio); text-transform: uppercase; letter-spacing: .04em; background: var(--negro); }
+.tabla-plato tfoot th { color: #fff; }
+.tabla-plato input { width: 72px; background: var(--negro); color: var(--gris-claro); border: 1px solid var(--borde-fuerte); border-radius: 8px; padding: 6px 8px; font-size: 14px; text-align: right; }
+.tabla-plato .quitar { background: none; border: 0; color: var(--gris-medio); cursor: pointer; font-size: 18px; min-width: 32px; min-height: 32px; }
+.tabla-plato .quitar:hover { color: var(--rojo-claro); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.tabla-plato .gramos { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; color: var(--gris-medio); }
+.mini-form .boton--borde { background: none; border: 1px solid #52525B; color: var(--gris-claro); }
+@media (max-width: 480px) {
+  .tabla-plato { font-size: 13px; }
+  .tabla-plato th, .tabla-plato td { padding: 8px 4px; }
+  .tabla-plato input { width: 58px; padding: 6px; }
+  .tabla-plato .quitar { min-width: 28px; }
+}

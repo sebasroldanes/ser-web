@@ -137,6 +137,8 @@ function pintar() {
     guardar();
     celebrar(`${nuevas[0].icono} ¡Nueva insignia: ${nuevas[0].nombre}!`);
   }
+
+  if (window.pintarEscaner) window.pintarEscaner();
 }
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
