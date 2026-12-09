@@ -343,6 +343,19 @@
               <div class="cifra"><div class="cifra__numero"><span id="res-carbohidratos">0</span> g</div><div class="cifra__texto">carbohidratos</div></div>
               <div class="cifra"><div class="cifra__numero"><span id="res-grasas">0</span> g</div><div class="cifra__texto">grasas</div></div>
             </div>
+            <div class="imc" id="imc">
+              <div class="imc__cabeza">
+                <div><div class="imc__titulo">Tu índice de masa corporal (IMC)</div><div class="imc__numero" id="imc-valor">0</div></div>
+                <span class="imc__categoria" id="imc-categoria">Peso saludable</span>
+              </div>
+              <div class="imc__escala" aria-hidden="true">
+                <span class="imc__tramo imc__tramo--bajo"></span><span class="imc__tramo imc__tramo--normal"></span><span class="imc__tramo imc__tramo--sobre"></span><span class="imc__tramo imc__tramo--obes"></span>
+                <span class="imc__marca" id="imc-marca"></span>
+              </div>
+              <div class="imc__leyenda" aria-hidden="true"><span>Bajo peso<br>&lt;18,5</span><span>Saludable<br>18,5–24,9</span><span>Sobrepeso<br>25–29,9</span><span>Obesidad<br>≥30</span></div>
+              <p class="imc__texto" id="imc-texto"></p>
+              <p class="nota">Clasificación de la Organización Mundial de la Salud (OMS) para adultos. El IMC no distingue músculo de grasa: si entrenas fuerza y tienes mucha masa muscular, puede marcar sobrepeso sin que lo tengas.</p>
+            </div>
             <a href="#" data-whatsapp class="boton boton--rojo">Quiero mi plan completo con estos números</a>
             <p class="nota">Estimación calculada con la fórmula de Mifflin-St Jeor. No reemplaza una valoración profesional.</p>
           </div>

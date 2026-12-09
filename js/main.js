@@ -98,6 +98,39 @@ function configurarCalculadora() {
     escribir('res-proteina', r.proteina);
     escribir('res-carbohidratos', r.carbohidratos);
     escribir('res-grasas', r.grasas);
+    pintarIMC(datos.peso, datos.estatura, datos.edad);
+  }
+
+  /* IMC con la clasificación de la OMS para adultos */
+  function pintarIMC(peso, estatura, edad) {
+    const m = estatura / 100;
+    const imc = peso / (m * m);
+    const fmt = (n) => n.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const minimo = Math.round(18.5 * m * m);
+    const maximo = Math.round(24.9 * m * m);
+    let categoria, clase;
+    if (imc < 18.5) { categoria = 'Bajo peso'; clase = 'bajo'; }
+    else if (imc < 25) { categoria = 'Peso saludable'; clase = 'normal'; }
+    else if (imc < 30) { categoria = 'Sobrepeso'; clase = 'sobre'; }
+    else if (imc < 35) { categoria = 'Obesidad grado I'; clase = 'obes'; }
+    else if (imc < 40) { categoria = 'Obesidad grado II'; clase = 'obes'; }
+    else { categoria = 'Obesidad grado III'; clase = 'obes'; }
+
+    escribir('imc-valor', fmt(imc));
+    const etiqueta = document.getElementById('imc-categoria');
+    const texto = document.getElementById('imc-texto');
+    if (edad < 18) {
+      etiqueta.textContent = 'Menor de 18 años';
+      etiqueta.className = 'imc__categoria';
+      texto.textContent = 'En menores de 18 años la OMS evalúa el IMC con tablas por edad y sexo, así que esta clasificación de adultos no aplica.';
+    } else {
+      etiqueta.textContent = categoria;
+      etiqueta.className = 'imc__categoria imc__categoria--' + clase;
+      texto.textContent = `Para tu estatura, el rango de peso saludable según la OMS va de ${minimo} a ${maximo} kg.`;
+    }
+    /* Escala visual de 15 a 40 */
+    const pos = Math.min(Math.max((imc - 15) / 25, 0), 1) * 100;
+    document.getElementById('imc-marca').style.left = pos + '%';
   }
 
   formulario.addEventListener('input', actualizar);

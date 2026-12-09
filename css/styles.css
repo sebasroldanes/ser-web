@@ -456,3 +456,29 @@ h1, h2, h3, p { margin: 0; }
 .plan__precio span { display: block; margin-top: 4px; }
 .plan__cabeza { flex-wrap: wrap; gap: 8px; }
 .plan h3 { white-space: nowrap; }
+
+/* IMC (clasificación OMS) en la calculadora */
+.imc { background: var(--negro-2); border: 1px solid var(--borde); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.imc__cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.imc__titulo { font-size: 14px; color: var(--gris-medio); }
+.imc__numero { font-family: var(--fuente-titulos); font-weight: 800; font-size: 32px; }
+.imc__categoria { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #3F3F46; color: #fff; }
+.imc__categoria--bajo { background: #2563EB; }
+.imc__categoria--normal { background: #16A34A; }
+.imc__categoria--sobre { background: #D97706; }
+.imc__categoria--obes { background: #DC2626; }
+/* Tramos proporcionales en la escala 15–40: 3,5 / 6,5 / 5 / 10 */
+.imc__escala { position: relative; display: flex; height: 10px; border-radius: 999px; overflow: visible; }
+.imc__tramo { height: 100%; }
+.imc__tramo--bajo { flex: 3.5; background: #2563EB; border-radius: 999px 0 0 999px; }
+.imc__tramo--normal { flex: 6.5; background: #16A34A; }
+.imc__tramo--sobre { flex: 5; background: #D97706; }
+.imc__tramo--obes { flex: 10; background: #DC2626; border-radius: 0 999px 999px 0; }
+.imc__marca { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; background: #fff; border-radius: 2px; box-shadow: 0 0 0 2px var(--negro); transition: left .3s; }
+.imc__leyenda { display: flex; font-size: 11px; color: var(--gris-medio); line-height: 1.3; }
+.imc__leyenda span { flex: 1; text-align: center; }
+.imc__texto { margin: 0; color: var(--gris-claro); }
+.imc__leyenda span:nth-child(1) { flex: 3.5; } .imc__leyenda span:nth-child(2) { flex: 6.5; }
+.imc__leyenda span:nth-child(3) { flex: 5; } .imc__leyenda span:nth-child(4) { flex: 10; }
+.imc__leyenda { font-size: 10px; }
+.imc__texto { font-size: 15px; }
