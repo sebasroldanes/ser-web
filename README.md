@@ -46,8 +46,6 @@ Se publica gratis con **GitHub Pages**: Settings → Pages → Branch `main` / c
 5. Firestore → Reglas: pega `firestore.rules` con el correo del coach y publica.
 6. Pega el `firebaseConfig` en `FIREBASE_CONFIG` (js/config.js). El correo del coach va solo en las reglas de Firestore.
 
-## Escáner de platos (IA)
+## Registro de comidas por porciones
 
-En **Mi tablero**, el panel «Escanear mi plato» estima calorías y macros a partir de una foto usando Firebase AI Logic (Gemini Developer API, plan gratuito). La foto no se guarda; solo se guarda la comida confirmada dentro del día (`dias[fecha].comidas`).
-
-Para activarlo: Firebase Console → AI Logic → Gemini Developer API. Opcional: App Check con reCAPTCHA Enterprise y su clave en `RECAPTCHA_SITE_KEY` (js/config.js).
+En **Mi tablero**, el panel «Registrar mi comida» permite elegir alimentos y porciones (con búsqueda y categorías). La página calcula una aproximación de calorías y macros y la guarda en el día (`dias[fecha].comidas`). La lista de alimentos y sus valores por porción está en `js/comidas.js` (constante `ALIMENTOS`) y se puede ampliar.

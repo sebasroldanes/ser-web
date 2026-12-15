@@ -220,3 +220,30 @@
   .tabla-plato input { width: 58px; padding: 6px; }
   .tabla-plato .quitar { min-width: 28px; }
 }
+
+/* Registro de comidas por porciones */
+.guia-porciones { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--negro); border: 1px dashed var(--borde-fuerte); font-size: 14px; color: var(--gris-claro); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.chip { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borde-fuerte); background: none; color: var(--gris-claro); font: 600 14px var(--fuente-texto); cursor: pointer; }
+.chip--activo { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.alimentos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+.alimento { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 12px; background: var(--negro); }
+.alimento--elegido { border-color: var(--rojo-claro); }
+.alimento__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.alimento__info strong { color: #fff; font-size: 15px; }
+.alimento__info small { color: var(--gris-medio); font-size: 13px; }
+.contador { display: flex; align-items: center; gap: 6px; flex: none; }
+.contador button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borde-fuerte); background: none; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.contador button[data-mas] { background: var(--rojo); border-color: var(--rojo); }
+.contador button:disabled { opacity: .3; cursor: default; }
+.contador span { min-width: 28px; text-align: center; font-weight: 700; color: #fff; }
+.mi-plato { border: 1px solid var(--rojo-claro); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.mi-plato h3 { margin: 0; font-size: 18px; }
+.mi-plato__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.mi-plato__lista li { display: flex; justify-content: space-between; gap: 12px; }
+.mi-plato__lista li span:last-child { color: var(--gris-medio); white-space: nowrap; }
+.cifras-plato { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.cifras-plato div { background: var(--negro); border-radius: 10px; padding: 10px 4px; display: flex; flex-direction: column; }
+.cifras-plato strong { color: #fff; font-size: 18px; }
+.cifras-plato span { color: var(--gris-medio); font-size: 12px; }
+@media (max-width: 420px) { .cifras-plato { grid-template-columns: repeat(2, 1fr); } }

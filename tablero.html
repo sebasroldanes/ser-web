@@ -121,38 +121,37 @@
 
       <!-- Escáner de platos con inteligencia artificial -->
       <div class="panel" id="escaner" hidden>
-        <h2>Escanear mi plato</h2>
-        <p class="texto-suave">Tómale una foto a tu comida y la inteligencia artificial estima sus calorías y macronutrientes. Revisa las porciones antes de guardar: es una estimación, y tú conoces mejor tu plato.</p>
+        <h2>Registrar mi comida</h2>
+        <p class="texto-suave">Elige lo que comiste y cuántas porciones. Te mostramos una aproximación de tus calorías y macronutrientes.</p>
+        <p class="guia-porciones"><strong>Guía rápida:</strong> 1 palma de la mano = proteína · 1 puño = 1 taza · 1 pulgar = 1 cucharada.</p>
 
-        <div class="escaner__fila">
-          <label class="boton boton--rojo escaner__foto">
-            <input type="file" id="plato-foto" accept="image/*" capture="environment">
-            Tomar o subir foto
-          </label>
-          <img id="plato-vista" class="escaner__vista" alt="Foto del plato" hidden>
-        </div>
-        <label class="campo">¿Algo que la foto no muestre? (opcional)
-          <input type="text" id="plato-nota" maxlength="140" placeholder="Ej.: el arroz tiene aceite, son 2 huevos">
+        <label class="campo">Momento del día
+          <select id="comida-momento">
+            <option>Desayuno</option><option>Media mañana</option><option>Almuerzo</option><option>Algo</option><option>Cena</option><option>Otro</option>
+          </select>
         </label>
-        <button type="button" id="plato-analizar" class="boton boton--rojo escaner__boton" disabled>Analizar mi plato</button>
-        <p id="plato-estado" class="texto-suave" aria-live="polite"></p>
+        <label class="campo">Buscar alimento
+          <input type="search" id="comida-buscar" placeholder="Ej.: arroz, huevo, arepa" autocomplete="off">
+        </label>
+        <div class="chips" id="comida-categorias" role="tablist" aria-label="Categorías de alimentos"></div>
+        <ul class="alimentos" id="comida-lista"></ul>
 
-        <div id="plato-resultado" hidden>
-          <p class="escaner__descripcion" id="plato-descripcion"></p>
-          <div class="tabla-caja">
-            <table class="tabla-plato">
-              <thead><tr><th>Alimento</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th><span class="sr-only">Quitar</span></th></tr></thead>
-              <tbody id="plato-filas"></tbody>
-              <tfoot><tr><th>Total</th><th id="pt-kcal">0</th><th id="pt-p">0</th><th id="pt-c">0</th><th id="pt-g">0</th><th></th></tr></tfoot>
-            </table>
+        <div class="mi-plato" id="mi-plato" hidden>
+          <h3>Mi plato</h3>
+          <ul class="mi-plato__lista" id="mi-plato-lista"></ul>
+          <div class="cifras-plato">
+            <div><strong id="mp-kcal">0</strong><span>kcal</span></div>
+            <div><strong id="mp-p">0 g</strong><span>proteína</span></div>
+            <div><strong id="mp-c">0 g</strong><span>carbohidratos</span></div>
+            <div><strong id="mp-g">0 g</strong><span>grasas</span></div>
           </div>
-          <p class="nota">P = proteína, C = carbohidratos, G = grasas, en gramos.</p>
-          <p class="nota" id="plato-consejo"></p>
+          <p class="nota">Valores aproximados por porción estándar. Sirven para orientarte, no son exactos.</p>
           <div class="acciones">
             <button type="button" id="plato-guardar" class="boton boton--rojo escaner__boton">Guardar en mi día</button>
-            <button type="button" id="plato-descartar" class="boton--texto">Descartar</button>
+            <button type="button" id="plato-descartar" class="boton--texto">Vaciar</button>
           </div>
         </div>
+        <p id="plato-estado" class="texto-suave" aria-live="polite"></p>
 
         <div class="escaner__dia">
           <h3 id="dia-comidas-titulo">Lo que he comido hoy</h3>
@@ -227,6 +226,6 @@
   <script src="js/reglas.js"></script>
   <script src="js/nube.js"></script>
   <script src="js/tablero.js"></script>
-  <script src="js/escaner.js?v=3"></script>
+  <script src="js/comidas.js?v=1"></script>
 </body>
 </html>
