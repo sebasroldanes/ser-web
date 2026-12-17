@@ -13,15 +13,8 @@
   const $ = (id) => document.getElementById(id);
   const valor = (nombre) => (form.querySelector(`input[name="${nombre}"]:checked`) || {}).value || '';
 
-  /* Plan sugerido según las respuestas (Sebas puede ajustar estas reglas) */
-  function planSugerido() {
-    const elegido = valor('plan');
-    if (elegido && elegido !== 'No estoy seguro') return elegido;
-    if (valor('objetivo') === 'Prepararme para una competencia') return 'SER Competidor';
-    if (valor('lesion') === 'Sí' || valor('nivel') === 'Avanzado' || Number(valor('dias')) >= 5) return 'SER Pro';
-    if (valor('nivel') === 'Principiante') return 'SER Básico';
-    return 'SER Pro';
-  }
+  /* Solo hay un plan: el Plan SER */
+  function planSugerido() { return 'Plan SER ($100.000 COP al mes)'; }
 
   /* Validación de cada paso */
   function validar(n) {
@@ -35,7 +28,7 @@
         if (!valor('lesion')) return 'Indica si tienes alguna lesión o condición médica.';
         if (valor('lesion') === 'Sí' && !$('val-lesion-texto').value.trim()) return 'Cuéntame brevemente cuál es tu lesión o condición.';
         return '';
-      case 5: return valor('plan') ? '' : 'Elige el tipo de acompañamiento que buscas.';
+      case 5: return valor('inicio') ? '' : 'Elige cuándo te gustaría empezar.';
       case 6:
         if (!$('val-nombre').value.trim()) return 'Escribe tu nombre.';
         return $('val-autorizo').checked ? '' : 'Para enviar tu valoración, necesito tu autorización para usar estos datos.';
@@ -53,7 +46,7 @@
       ['Nivel', valor('nivel')],
       ['Entrenamiento', `${valor('dias')} días por semana, ${valor('lugar')}`],
       ['Lesiones o condiciones', lesionTexto()],
-      ['Acompañamiento', valor('plan')],
+      ['¿Cuándo empezar?', valor('inicio')],
     ];
     const caja = $('val-resumen');
     caja.textContent = '';
@@ -66,7 +59,7 @@
     });
     const rec = document.createElement('p');
     rec.className = 'resumen-val__plan';
-    rec.textContent = `Plan sugerido para ti: ${planSugerido()}`;
+    rec.textContent = `Tu plan: ${planSugerido()}`;
     caja.append(rec);
   }
 
@@ -97,7 +90,7 @@
       $('val-lesion-detalle').hidden = t.value !== 'Sí';
       if (t.value === 'Sí') $('val-lesion-texto').focus();
     }
-    if (['objetivo', 'nivel', 'plan'].includes(t.name) || (t.name === 'lesion' && t.value === 'No')) {
+    if (['objetivo', 'nivel', 'inicio'].includes(t.name) || (t.name === 'lesion' && t.value === 'No')) {
       setTimeout(() => { if (error(validar(paso))) irA(paso + 1); }, 250);
     }
     if ((t.name === 'dias' || t.name === 'lugar') && valor('dias') && valor('lugar')) {
@@ -122,8 +115,8 @@
       `*Nivel:* ${valor('nivel')}`,
       `*Entrenamiento:* ${valor('dias')} días por semana, ${valor('lugar')}`,
       `*Lesiones o condiciones:* ${lesionTexto()}`,
-      `*Acompañamiento que busco:* ${valor('plan')}`,
-      `*Plan sugerido por la página:* ${planSugerido()}`,
+      `*Quiero empezar:* ${valor('inicio')}`,
+      `*Plan:* ${planSugerido()}`,
       '',
       'Autorizo el uso de estos datos para preparar mi valoración.',
     ].join('\n');
