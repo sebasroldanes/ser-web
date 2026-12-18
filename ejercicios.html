@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca de ejercicios | SER</title>
+  <meta name="description" content="Biblioteca de ejercicios de SER: aprende cómo se hace cada ejercicio paso a paso, con animación, músculos que trabaja, errores comunes y consejos.">
+  <meta name="theme-color" content="#0E0E10">
+  <meta property="og:title" content="Biblioteca de ejercicios | SER">
+  <meta property="og:description" content="Cómo se hace cada ejercicio, paso a paso y con animación.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ejercicios.css">
+  <script src="js/config.js"></script>
+</head>
+<body>
+  <header class="contenedor cabecera">
+    <a href="index.html" class="logo" aria-label="SER, volver al inicio"><img src="img/logo-ser.png" alt="SER" width="640" height="256"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#planes">Plan</a>
+      <a href="tablero.html">Mi tablero</a>
+      <a href="index.html#valoracion" class="boton boton--rojo">Valoración gratuita</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="encabezado">
+          <p class="etiqueta">Biblioteca de ejercicios</p>
+          <h1 class="titulo">Aprende a hacer cada ejercicio bien</h1>
+          <p class="texto-suave">Mira la animación, lee los pasos y evita los errores más comunes. Toca un ejercicio para ver cómo se hace.</p>
+        </div>
+
+        <div class="filtros-ej">
+          <label class="buscar-ej"><span class="sr-only">Buscar ejercicio</span>
+            <input type="search" id="ej-buscar" placeholder="Buscar: sentadilla, plancha, bíceps…" autocomplete="off">
+          </label>
+          <div class="chips-ej" id="ej-grupos" role="tablist" aria-label="Grupos musculares"></div>
+        </div>
+
+        <p class="texto-suave" id="ej-contador" aria-live="polite"></p>
+        <div class="rejilla-ej" id="ej-lista"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© <span id="anio">2026</span> <span class="marca">SER</span> · Sebastián Roldán Espinosa · Todos los derechos reservados.</p>
+      <p class="texto-suave">Si tienes una lesión o condición médica, consulta a un profesional de la salud antes de empezar cualquier rutina.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/muneco.js"></script>
+  <script src="js/ejercicios-datos.js"></script>
+  <script src="js/ejercicios.js"></script>
+</body>
+</html>

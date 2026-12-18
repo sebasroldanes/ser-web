@@ -1,0 +1,28 @@
+/* SER — Biblioteca de ejercicios */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.filtros-ej { display: flex; flex-direction: column; gap: 14px; margin: 8px 0 18px; }
+.buscar-ej input { width: 100%; max-width: 520px; padding: 14px 16px; border-radius: 12px; border: 1px solid #3F3F46; background: #0A0A0B; color: #fff; font: 16px var(--fuente-texto); }
+.buscar-ej input:focus { outline: 2px solid var(--rojo); outline-offset: 1px; }
+.chips-ej { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.chip-ej { flex: none; padding: 9px 16px; border-radius: 999px; border: 1px solid #3F3F46; background: none; color: var(--gris-claro); font: 600 14px var(--fuente-texto); cursor: pointer; }
+.chip-ej.activo { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.rejilla-ej { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 10px; }
+.ej { background: #141417; border: 1px solid #27272A; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 90px; }
+.ej__muneco { background: radial-gradient(circle at 50% 40%, #1C1C21, #0A0A0B 75%); border-bottom: 1px solid #27272A; }
+.ej__muneco svg { display: block; width: 100%; height: auto; aspect-ratio: 240 / 230; max-height: 260px; }
+.ej__cuerpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+.ej__grupo { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--rojo-claro, #F87171); font-weight: 700; }
+.ej__nombre { margin: 0; font-family: var(--fuente-titulos); font-size: 22px; color: #fff; }
+.ej__musculos { margin: 0; color: var(--gris-claro); font-size: 15px; }
+.ej__etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ej__etiqueta { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #27272A; color: var(--gris-claro); }
+.ej__etiqueta--principiante { background: #14532D; color: #BBF7D0; }
+.ej__etiqueta--intermedio { background: #78350F; color: #FDE68A; }
+.ej__etiqueta--avanzado { background: #7F1D1D; color: #FECACA; }
+.ej__detalle summary { cursor: pointer; font-weight: 700; color: #fff; padding: 10px 0 4px; list-style: none; }
+.ej__detalle summary::-webkit-details-marker { display: none; }
+.ej__detalle summary::after { content: ' ▾'; color: var(--rojo-claro, #F87171); }
+.ej__detalle[open] summary::after { content: ' ▴'; }
+.ej__detalle ol, .ej__detalle ul { margin: 6px 0 10px; padding-left: 20px; color: var(--gris-claro); display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.ej__detalle h3 { margin: 8px 0 0; font-size: 15px; color: #fff; }
+.ej__consejo { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(220, 38, 38, .1); border-left: 3px solid var(--rojo); color: var(--gris-claro); font-size: 15px; }
