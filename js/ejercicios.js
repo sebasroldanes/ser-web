@@ -8,7 +8,7 @@
   const sinTildes = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const TODOS = 'Todos';
   const reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const EQUIPO = { mancuernas: 'Mancuernas', barra: 'Barra', banco: 'Banco', 'barra-fija': 'Barra fija', colchoneta: 'Colchoneta' };
+  const EQUIPO = { mancuernas: 'Mancuernas', mancuerna: 'Mancuerna', barra: 'Barra', banco: 'Banco', 'banco-inclinado': 'Banco inclinado', 'barra-fija': 'Barra fija', 'barra-baja': 'Barra baja', colchoneta: 'Colchoneta' };
   let grupo = TODOS;
   const visibles = new Set();
   const porId = Object.fromEntries(EJERCICIOS.map((e) => [e.id, e]));
@@ -16,7 +16,7 @@
   function tarjeta(e) {
     const equipo = (e.equipo || []).filter((x) => x !== 'colchoneta').map((x) => EQUIPO[x]);
     return `<article class="ej" id="ej-${e.id}">
-      <div class="ej__muneco" data-anima="${e.id}">${SERMuneco.svg(e, 0)}</div>
+      <div class="ej__muneco" data-anima="${e.id}" role="button" tabindex="0" aria-label="Pausar o reanudar la animación de ${esc(e.nombre)}">${SERMuneco.svg(e, 0)}<span class="ej__pausa" aria-hidden="true"></span><span class="ej__leyenda"><i></i>Músculo que trabaja</span></div>
       <div class="ej__cuerpo">
         <p class="ej__grupo">${esc(e.grupo)}</p>
         <h2 class="ej__nombre">${esc(e.nombre)}</h2>
@@ -47,7 +47,8 @@
 
   function pintarLista() {
     const q = sinTildes($('ej-buscar').value.trim());
-    const lista = EJERCICIOS.filter((e) => (grupo === TODOS || e.grupo === grupo)
+    const orden = (e) => GRUPOS_EJERCICIOS.indexOf(e.grupo);
+    const lista = EJERCICIOS.slice().sort((x, y) => orden(x) - orden(y)).filter((e) => (grupo === TODOS || e.grupo === grupo)
       && (!q || sinTildes(`${e.nombre} ${e.musculos} ${e.grupo}`).includes(q)));
     visibles.clear();
     if (observador) observador.disconnect();
@@ -58,13 +59,22 @@
   }
 
   /* Animación de ida y vuelta, suave, solo en los muñecos visibles */
-  const PERIODO = 2600;
+  /* Ciclo de 3,2 s: baja, pausa breve, sube, pausa breve (como una repetición real) */
+  const PERIODO = 3200;
+  const suave = (x) => x * x * (3 - 2 * x);
+  function fase(ms) {
+    const x = (ms % PERIODO) / PERIODO;
+    if (x < 0.4) return suave(x / 0.4);
+    if (x < 0.5) return 1;
+    if (x < 0.9) return 1 - suave((x - 0.5) / 0.4);
+    return 0;
+  }
   function cuadro(ms) {
     if (!reducido) {
-      const f = (1 - Math.cos((2 * Math.PI * ms) / PERIODO)) / 2;
       visibles.forEach((el) => {
-        const svg = el.firstElementChild;
-        if (svg) svg.innerHTML = SERMuneco.dibujar(porId[el.dataset.anima], f);
+        if (el.classList.contains('pausado')) return;
+        const capa = el.querySelector('.ser-dibujo');
+        if (capa) capa.innerHTML = SERMuneco.dibujar(porId[el.dataset.anima], fase(ms));
       });
     }
     requestAnimationFrame(cuadro);
@@ -80,6 +90,12 @@
       pintarGrupos(); pintarLista();
     });
     $('ej-buscar').addEventListener('input', () => { if ($('ej-buscar').value) { grupo = TODOS; pintarGrupos(); } pintarLista(); });
+    const alternar = (el) => { el.classList.toggle('pausado'); };
+    $('ej-lista').addEventListener('click', (ev) => { const el = ev.target.closest('[data-anima]'); if (el) alternar(el); });
+    $('ej-lista').addEventListener('keydown', (ev) => {
+      const el = ev.target.closest('[data-anima]');
+      if (el && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); alternar(el); }
+    });
     if (location.hash.startsWith('#ej-')) {
       const t = document.querySelector(location.hash);
       if (t) { t.querySelector('details').open = true; t.scrollIntoView({ block: 'start' }); }
@@ -88,7 +104,7 @@
       /* Sin animación: muestra la postura final al pasar el dedo o el mouse */
       $('ej-lista').addEventListener('pointerover', (ev) => {
         const el = ev.target.closest('[data-anima]');
-        if (el) el.firstElementChild.innerHTML = SERMuneco.dibujar(porId[el.dataset.anima], 1);
+        if (el) el.querySelector('.ser-dibujo').innerHTML = SERMuneco.dibujar(porId[el.dataset.anima], 1);
       });
     }
     requestAnimationFrame(cuadro);

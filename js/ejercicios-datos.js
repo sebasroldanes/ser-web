@@ -7,6 +7,7 @@ const EJERCICIOS = [
   {
     id: 'sentadilla', nombre: 'Sentadilla', grupo: 'Piernas y glúteos', nivel: 'Principiante', equipo: [],
     musculos: 'Cuádriceps, glúteos y core',
+    trabaja: ['cuadriceps', 'gluteos'],
     a: { t: 0, ua: [90, 90], fa: [90, 90], th: [0, 0], sh: [0, 0] },
     b: { t: 42, ua: [80, 80], fa: [80, 80], th: [88, 88], sh: [-28, -28] },
     pasos: ['Párate con los pies al ancho de los hombros y las puntas un poco hacia afuera.', 'Baja llevando la cadera hacia atrás, como si te fueras a sentar en una silla.', 'Baja hasta que los muslos queden paralelos al piso, con el pecho arriba.', 'Empuja el piso con todo el pie para subir.'],
@@ -16,6 +17,7 @@ const EJERCICIOS = [
   {
     id: 'zancada', nombre: 'Zancada hacia atrás', grupo: 'Piernas y glúteos', nivel: 'Principiante', equipo: [],
     musculos: 'Cuádriceps, glúteos y equilibrio',
+    trabaja: ['cuadriceps', 'gluteos'],
     a: { t: 0, ua: [-25, -25], fa: [70, 70], th: [0, 0], sh: [0, 0] },
     b: { t: 4, ua: [-25, -25], fa: [70, 70], th: [-12, 88], sh: [-88, 0], ft: [20, 90] },
     pasos: ['Párate derecho con las manos en la cintura.', 'Da un paso largo hacia atrás con una pierna.', 'Baja hasta que la rodilla de atrás casi toque el piso y la de adelante forme un ángulo recto.', 'Empuja con el pie de adelante para volver al inicio y cambia de pierna.'],
@@ -25,6 +27,7 @@ const EJERCICIOS = [
   {
     id: 'peso-muerto-rumano', nombre: 'Peso muerto rumano', grupo: 'Piernas y glúteos', nivel: 'Intermedio', equipo: ['barra'],
     musculos: 'Isquiotibiales, glúteos y espalda baja',
+    trabaja: ['isquios', 'gluteos', 'espalda'],
     a: { t: 0, ua: [0, 0], fa: [0, 0], th: [0, 0], sh: [0, 0] },
     b: { t: 78, ua: [0, 0], fa: [0, 0], th: [12, 12], sh: [-6, -6] },
     pasos: ['Sostén la barra frente a los muslos, con las rodillas un poco dobladas.', 'Lleva la cadera hacia atrás mientras la barra baja pegada a las piernas.', 'Baja hasta sentir que se estira la parte de atrás del muslo, con la espalda recta.', 'Aprieta los glúteos y empuja la cadera hacia adelante para subir.'],
@@ -34,6 +37,7 @@ const EJERCICIOS = [
   {
     id: 'puente-gluteo', nombre: 'Puente de glúteo', grupo: 'Piernas y glúteos', nivel: 'Principiante', equipo: ['colchoneta'],
     musculos: 'Glúteos e isquiotibiales',
+    trabaja: ['gluteos', 'isquios'],
     ancla: { punto: 'tobillo', lado: 1 },
     a: { t: -90, ua: [-90, -90], fa: [-90, -90], th: [128, 128], sh: [8, 8] },
     b: { t: -122, ua: [-70, -70], fa: [-90, -90], th: [96, 96], sh: [5, 5] },
@@ -44,6 +48,7 @@ const EJERCICIOS = [
   {
     id: 'pantorrilla', nombre: 'Elevación de talones', grupo: 'Piernas y glúteos', nivel: 'Principiante', equipo: [],
     musculos: 'Pantorrillas',
+    trabaja: ['pantorrillas'],
     ancla: { punto: 'punta', lado: 1 },
     a: { t: 0, ua: [0, 0], fa: [0, 0], th: [0, 0], sh: [0, 0], ft: [90, 90] },
     b: { t: 0, ua: [0, 0], fa: [0, 0], th: [0, 0], sh: [0, 0], ft: [45, 45] },
@@ -52,10 +57,54 @@ const EJERCICIOS = [
     consejo: 'Hazlo en el borde de un escalón para trabajar con más recorrido.',
   },
 
+  {
+    id: 'sentadilla-goblet', nombre: 'Sentadilla goblet', grupo: 'Piernas y glúteos', nivel: 'Principiante', equipo: ['mancuerna'],
+    musculos: 'Cuádriceps, glúteos y core',
+    trabaja: ['cuadriceps', 'gluteos'],
+    a: { t: 0, ua: [22, 22], fa: [168, 168], th: [0, 0], sh: [0, 0] },
+    b: { t: 32, ua: [55, 55], fa: [175, 175], th: [90, 90], sh: [-30, -30] },
+    pasos: ['Sostén una mancuerna vertical pegada al pecho, con las dos manos.', 'Separa los pies un poco más que el ancho de los hombros.', 'Baja la cadera entre las piernas manteniendo el pecho arriba.', 'Sube empujando con los talones.'],
+    errores: ['Alejar la mancuerna del pecho.', 'Redondear la espalda abajo.'],
+    consejo: 'La pesa adelante te ayuda a mantener el tronco derecho: es la mejor sentadilla para aprender.',
+  },
+  {
+    id: 'sentadilla-bulgara', nombre: 'Sentadilla búlgara', grupo: 'Piernas y glúteos', nivel: 'Intermedio', equipo: ['banco'],
+    musculos: 'Cuádriceps, glúteos y equilibrio',
+    trabaja: ['cuadriceps', 'gluteos'],
+    banco: { bajo: 'pie-atras' },
+    a: { t: 6, ua: [-20, -20], fa: [60, 60], th: [-22, 14], sh: [-118, -14], ft: [-95, 90] },
+    b: { t: 16, ua: [-20, -20], fa: [60, 60], th: [-5, 84], sh: [-102, -12], ft: [-95, 90] },
+    pasos: ['Apoya el empeine de un pie en un banco detrás de ti.', 'Da un paso largo al frente con la otra pierna.', 'Baja la cadera hasta que el muslo de adelante quede paralelo al piso.', 'Sube empujando con el pie de adelante. Haz todas las repeticiones y cambia de pierna.'],
+    errores: ['Poner el pie de adelante muy cerca del banco.', 'Empujar con la pierna de atrás.'],
+    consejo: 'Inclinar un poco el tronco hacia adelante trabaja más el glúteo.',
+  },
+  {
+    id: 'hip-thrust', nombre: 'Hip thrust', grupo: 'Piernas y glúteos', nivel: 'Intermedio', equipo: ['banco'],
+    musculos: 'Glúteos e isquiotibiales',
+    trabaja: ['gluteos', 'isquios'],
+    banco: { bajo: 'espalda' }, ancla: { punto: 'tobillo', lado: 1 },
+    a: { t: -62, ua: [-100, -100], fa: [-110, -110], th: [132, 132], sh: [4, 4] },
+    b: { t: -96, ua: [-100, -100], fa: [-110, -110], th: [96, 96], sh: [2, 2] },
+    pasos: ['Apoya la parte alta de la espalda en el borde de un banco.', 'Pies en el piso al ancho de la cadera, rodillas dobladas.', 'Sube la cadera apretando los glúteos hasta quedar en línea recta de hombros a rodillas.', 'Baja controlado y repite.'],
+    errores: ['Arquear la espalda baja arriba.', 'Empujar con las puntas de los pies.'],
+    consejo: 'Mira al frente, no al techo: así no arqueas la espalda.',
+  },
+  {
+    id: 'peso-muerto', nombre: 'Peso muerto', grupo: 'Piernas y glúteos', nivel: 'Avanzado', equipo: ['barra'],
+    musculos: 'Glúteos, isquiotibiales, espalda y agarre',
+    trabaja: ['gluteos', 'isquios', 'espalda'],
+    a: { t: 62, ua: [-6, -6], fa: [-6, -6], th: [76, 76], sh: [-22, -22] },
+    b: { t: 0, ua: [0, 0], fa: [0, 0], th: [0, 0], sh: [0, 0] },
+    pasos: ['Párate con la barra sobre la mitad del pie.', 'Agáchate y toma la barra con la espalda recta y el pecho arriba.', 'Empuja el piso con las piernas y lleva la barra pegada al cuerpo hasta quedar derecho.', 'Baja la barra controlada por el mismo camino.'],
+    errores: ['Redondear la espalda al levantar.', 'Alejar la barra de las piernas.'],
+    consejo: 'Aprende primero con poco peso y con la guía de un profesional.',
+  },
+
   /* ---------- PECHO ---------- */
   {
     id: 'flexiones', nombre: 'Flexiones de pecho', grupo: 'Pecho', nivel: 'Principiante', equipo: [],
     musculos: 'Pecho, tríceps y hombros',
+    trabaja: ['pecho', 'triceps', 'hombros'],
     ancla: { punto: 'mano', lado: 1 },
     a: { t: 69.75, ua: [0, 0], fa: [0, 0], th: [-69.75, -69.75], sh: [-69.75, -69.75], ft: [-10, -10] },
     b: { t: 82.25, ua: [-65, -65], fa: [50, 50], th: [-82.25, -82.25], sh: [-82.25, -82.25], ft: [-10, -10] },
@@ -66,6 +115,7 @@ const EJERCICIOS = [
   {
     id: 'press-banca', nombre: 'Press de banca', grupo: 'Pecho', nivel: 'Intermedio', equipo: ['banco', 'barra'],
     musculos: 'Pecho, tríceps y hombros',
+    trabaja: ['pecho', 'triceps', 'hombros'],
     ancla: { punto: 'cadera' },
     a: { t: -90, ua: [180, 180], fa: [180, 180], th: [60, 60], sh: [0, 0] },
     b: { t: -90, ua: [20, 20], fa: [175, 175], th: [60, 60], sh: [0, 0] },
@@ -74,10 +124,34 @@ const EJERCICIOS = [
     consejo: 'Siempre con alguien que te asista cuando subas el peso.',
   },
 
+  {
+    id: 'flexiones-inclinadas', nombre: 'Flexiones inclinadas', grupo: 'Pecho', nivel: 'Principiante', equipo: ['banco'],
+    musculos: 'Pecho, tríceps y hombros',
+    trabaja: ['pecho', 'triceps'],
+    banco: { bajo: 'manos-centro' }, ancla: { punto: 'mano', lado: 1 },
+    a: { t: 45, ua: [0, 0], fa: [0, 0], th: [-45, -45], sh: [-45, -45], ft: [-10, -10] },
+    b: { t: 58.25, ua: [-60, -60], fa: [45, 45], th: [-58.25, -58.25], sh: [-58.25, -58.25], ft: [-10, -10] },
+    pasos: ['Apoya las manos en un banco, una silla firme o una pared.', 'Camina los pies hacia atrás hasta tener el cuerpo recto.', 'Baja el pecho hacia el borde del banco doblando los codos.', 'Empuja para volver arriba.'],
+    errores: ['Dejar caer la cadera.', 'Abrir los codos hacia los lados.'],
+    consejo: 'Entre más alto el apoyo, más fácil. Es el mejor paso antes de las flexiones en el piso.',
+  },
+  {
+    id: 'press-inclinado', nombre: 'Press inclinado con mancuernas', grupo: 'Pecho', nivel: 'Intermedio', equipo: ['mancuernas', 'banco-inclinado'],
+    musculos: 'Pecho (parte alta), hombros y tríceps',
+    trabaja: ['pecho', 'hombros'],
+    ancla: { punto: 'cadera' },
+    a: { t: -55, ua: [168, 168], fa: [172, 172], th: [84, 84], sh: [0, 0] },
+    b: { t: -55, ua: [-5, -5], fa: [168, 168], th: [84, 84], sh: [0, 0] },
+    pasos: ['Ajusta el banco con una inclinación media y apoya bien la espalda.', 'Empieza con las mancuernas arriba, sobre el pecho.', 'Baja las mancuernas a los lados del pecho, con los codos un poco por debajo de los hombros.', 'Empuja hacia arriba.'],
+    errores: ['Inclinar demasiado el banco: se vuelve ejercicio de hombro.', 'Chocar las mancuernas arriba.'],
+    consejo: 'Baja en 2 o 3 segundos: el control hace crecer el músculo.',
+  },
+
   /* ---------- ESPALDA ---------- */
   {
     id: 'remo-mancuernas', nombre: 'Remo con mancuernas', grupo: 'Espalda', nivel: 'Principiante', equipo: ['mancuernas'],
     musculos: 'Espalda media, dorsales y bíceps',
+    trabaja: ['espalda', 'biceps'],
     a: { t: 68, ua: [0, 0], fa: [0, 0], th: [18, 18], sh: [-12, -12] },
     b: { t: 68, ua: [-75, -75], fa: [-5, -5], th: [18, 18], sh: [-12, -12] },
     pasos: ['Inclina el tronco hacia adelante con la espalda recta y las rodillas un poco dobladas.', 'Deja colgar las mancuernas debajo de los hombros.', 'Lleva los codos hacia atrás, pegados al cuerpo, hasta la cintura.', 'Aprieta la espalda un segundo y baja despacio.'],
@@ -87,6 +161,7 @@ const EJERCICIOS = [
   {
     id: 'dominadas', nombre: 'Dominadas', grupo: 'Espalda', nivel: 'Avanzado', equipo: ['barra-fija'],
     musculos: 'Dorsales, bíceps y antebrazos',
+    trabaja: ['espalda', 'biceps'],
     colgado: true, ancla: { punto: 'mano', lado: 1 },
     a: { t: 0, ua: [180, 180], fa: [180, 180], th: [5, 5], sh: [-30, -30] },
     b: { t: -5, ua: [55, 55], fa: [178, 178], th: [10, 10], sh: [-35, -35] },
@@ -97,6 +172,7 @@ const EJERCICIOS = [
   {
     id: 'superman', nombre: 'Superman', grupo: 'Espalda', nivel: 'Principiante', equipo: ['colchoneta'],
     musculos: 'Espalda baja, glúteos y hombros',
+    trabaja: ['espalda', 'gluteos'],
     ancla: { punto: 'cadera' },
     a: { t: 90, ua: [90, 90], fa: [90, 90], th: [-90, -90], sh: [-90, -90], ft: [-90, -90] },
     b: { t: 78, ua: [108, 108], fa: [108, 108], th: [-102, -102], sh: [-104, -104], ft: [-104, -104] },
@@ -105,10 +181,23 @@ const EJERCICIOS = [
     consejo: 'No necesitas subir mucho: lo importante es apretar glúteos y espalda.',
   },
 
+  {
+    id: 'remo-invertido', nombre: 'Remo invertido', grupo: 'Espalda', nivel: 'Principiante', equipo: ['barra-baja'],
+    musculos: 'Espalda media, dorsales y bíceps',
+    trabaja: ['espalda', 'biceps'],
+    ancla: { punto: 'mano', lado: 1 },
+    a: { t: -71.75, ua: [180, 180], fa: [180, 180], th: [71.75, 71.75], sh: [71.75, 71.75], ft: [170, 170] },
+    b: { t: -48.5, ua: [-60, -60], fa: [180, 180], th: [48.5, 48.5], sh: [48.5, 48.5], ft: [170, 170] },
+    pasos: ['Acuéstate debajo de una barra baja y tómala con los brazos estirados.', 'Apoya los talones y pon el cuerpo recto como una tabla.', 'Tira del pecho hacia la barra juntando los omóplatos.', 'Baja despacio hasta estirar los brazos.'],
+    errores: ['Dejar caer la cadera.', 'Subir solo con los brazos sin apretar la espalda.'],
+    consejo: 'Entre más vertical el cuerpo, más fácil. Es la mejor preparación para las dominadas.',
+  },
+
   /* ---------- HOMBROS ---------- */
   {
     id: 'press-hombro', nombre: 'Press de hombro', grupo: 'Hombros', nivel: 'Principiante', equipo: ['mancuernas'],
     musculos: 'Hombros y tríceps',
+    trabaja: ['hombros', 'triceps'],
     a: { t: 0, ua: [60, 60], fa: [172, 172], th: [0, 0], sh: [0, 0] },
     b: { t: 0, ua: [176, 176], fa: [178, 178], th: [0, 0], sh: [0, 0] },
     pasos: ['Párate con las mancuernas a la altura de los hombros.', 'Aprieta el abdomen y los glúteos.', 'Empuja las mancuernas hacia arriba hasta estirar los brazos.', 'Baja controlado a la altura de los hombros.'],
@@ -118,6 +207,7 @@ const EJERCICIOS = [
   {
     id: 'elevaciones-laterales', nombre: 'Elevaciones laterales', grupo: 'Hombros', nivel: 'Principiante', equipo: ['mancuernas'],
     musculos: 'Hombros (parte lateral)',
+    trabaja: ['hombros'],
     vista: 'frente', mancuernaVertical: true,
     a: { t: 0, ua: [8, 8], fa: [8, 8], th: [3, 3], sh: [3, 3] },
     b: { t: 0, ua: [86, 86], fa: [90, 90], th: [3, 3], sh: [3, 3] },
@@ -130,6 +220,7 @@ const EJERCICIOS = [
   {
     id: 'curl-biceps', nombre: 'Curl de bíceps', grupo: 'Brazos', nivel: 'Principiante', equipo: ['mancuernas'],
     musculos: 'Bíceps',
+    trabaja: ['biceps'],
     a: { t: 0, ua: [3, 3], fa: [3, 3], th: [0, 0], sh: [0, 0] },
     b: { t: 0, ua: [8, 8], fa: [155, 155], th: [0, 0], sh: [0, 0] },
     pasos: ['Párate con las mancuernas a los lados y las palmas mirando al frente.', 'Mantén los codos pegados al cuerpo.', 'Sube las mancuernas doblando los codos.', 'Baja despacio hasta estirar los brazos.'],
@@ -139,6 +230,7 @@ const EJERCICIOS = [
   {
     id: 'extension-triceps', nombre: 'Extensión de tríceps', grupo: 'Brazos', nivel: 'Principiante', equipo: ['mancuernas'],
     musculos: 'Tríceps',
+    trabaja: ['triceps'],
     a: { t: 0, ua: [172, 172], fa: [-20, -20], th: [0, 0], sh: [0, 0] },
     b: { t: 0, ua: [174, 174], fa: [178, 178], th: [0, 0], sh: [0, 0] },
     pasos: ['Sostén una mancuerna con las dos manos sobre la cabeza.', 'Baja la mancuerna detrás de la cabeza doblando los codos.', 'Mantén los codos apuntando al techo.', 'Estira los brazos para volver arriba.'],
@@ -148,6 +240,7 @@ const EJERCICIOS = [
   {
     id: 'fondos-banco', nombre: 'Fondos en banco', grupo: 'Brazos', nivel: 'Principiante', equipo: ['banco'],
     musculos: 'Tríceps, hombros y pecho',
+    trabaja: ['triceps', 'pecho'],
     ancla: { punto: 'mano', lado: 1 },
     banco: { bajo: 'manos' },
     a: { t: 2, ua: [-8, -8], fa: [-8, -8], th: [45, 45], sh: [45, 45], ft: [150, 150] },
@@ -161,6 +254,7 @@ const EJERCICIOS = [
   {
     id: 'plancha', nombre: 'Plancha', grupo: 'Abdomen', nivel: 'Principiante', equipo: ['colchoneta'],
     musculos: 'Abdomen, espalda baja y hombros',
+    trabaja: ['abdomen'],
     ancla: { punto: 'punta', lado: 1 },
     a: { t: 82.5, ua: [0, 0], fa: [90, 90], th: [-82.5, -82.5], sh: [-82.5, -82.5], ft: [-10, -10] },
     b: { t: 81, ua: [0, 0], fa: [90, 90], th: [-83, -83], sh: [-83, -83], ft: [-10, -10] },
@@ -171,6 +265,7 @@ const EJERCICIOS = [
   {
     id: 'crunch', nombre: 'Abdominal corto (crunch)', grupo: 'Abdomen', nivel: 'Principiante', equipo: ['colchoneta'],
     musculos: 'Abdomen (recto abdominal)',
+    trabaja: ['abdomen'],
     ancla: { punto: 'cadera' },
     a: { t: -90, ua: [100, 100], fa: [100, 100], th: [130, 130], sh: [5, 5] },
     b: { t: -62, ua: [112, 112], fa: [112, 112], th: [130, 130], sh: [5, 5] },
@@ -181,6 +276,7 @@ const EJERCICIOS = [
   {
     id: 'elevacion-piernas', nombre: 'Elevación de piernas', grupo: 'Abdomen', nivel: 'Intermedio', equipo: ['colchoneta'],
     musculos: 'Abdomen (parte baja) y flexores de cadera',
+    trabaja: ['abdomen'],
     ancla: { punto: 'cadera' },
     a: { t: -90, ua: [-90, -90], fa: [-90, -90], th: [92, 92], sh: [92, 92], ft: [180, 180] },
     b: { t: -90, ua: [-90, -90], fa: [-90, -90], th: [172, 172], sh: [172, 172], ft: [90, 90] },
@@ -191,6 +287,7 @@ const EJERCICIOS = [
   {
     id: 'escaladores', nombre: 'Escaladores', grupo: 'Abdomen', nivel: 'Intermedio', equipo: [],
     musculos: 'Abdomen, hombros y cardio',
+    trabaja: ['abdomen', 'hombros'],
     ancla: { punto: 'mano', lado: 1 },
     a: { t: 69.75, ua: [0, 0], fa: [0, 0], th: [-69.75, 40], sh: [-69.75, -75], ft: [-10, -10] },
     b: { t: 69.75, ua: [0, 0], fa: [0, 0], th: [40, -69.75], sh: [-75, -69.75], ft: [-10, -10] },
@@ -199,10 +296,23 @@ const EJERCICIOS = [
     consejo: 'Empieza lento y ve subiendo la velocidad.',
   },
 
+  {
+    id: 'patada-gluteo', nombre: 'Patada de glúteo en cuadrupedia', grupo: 'Piernas y glúteos', nivel: 'Principiante', equipo: ['colchoneta'],
+    musculos: 'Glúteos y core',
+    trabaja: ['gluteos'],
+    ancla: { punto: 'rodilla', lado: 0 },
+    a: { t: 70, ua: [0, 0], fa: [0, 0], th: [0, 0], sh: [-90, -90], ft: [-90, -90] },
+    b: { t: 70, ua: [0, 0], fa: [0, 0], th: [0, -98], sh: [-90, 178], ft: [-90, 90] },
+    pasos: ['Ponte en cuatro apoyos: manos debajo de los hombros y rodillas debajo de la cadera.', 'Con la rodilla doblada, sube una pierna llevando la planta del pie hacia el techo.', 'Aprieta el glúteo arriba sin arquear la espalda.', 'Baja controlado. Haz todas las repeticiones y cambia de pierna.'],
+    errores: ['Arquear la espalda baja para subir más.', 'Girar la cadera hacia un lado.'],
+    consejo: 'Sube solo hasta donde la espalda no se mueve: es más efectivo.',
+  },
+
   /* ---------- CARDIO ---------- */
   {
     id: 'saltos-tijera', nombre: 'Saltos de tijera', grupo: 'Cardio', nivel: 'Principiante', equipo: [],
     musculos: 'Todo el cuerpo y cardio',
+    trabaja: ['cuadriceps', 'hombros'],
     vista: 'frente', ancla: { punto: 'cadera' }, salto: 6,
     a: { t: 0, ua: [10, 10], fa: [8, 8], th: [4, 4], sh: [4, 4] },
     b: { t: 0, ua: [160, 160], fa: [172, 172], th: [20, 20], sh: [20, 20] },
@@ -213,12 +323,46 @@ const EJERCICIOS = [
   {
     id: 'burpee', nombre: 'Burpee', grupo: 'Cardio', nivel: 'Avanzado', equipo: [],
     musculos: 'Todo el cuerpo y cardio',
+    trabaja: ['cuadriceps', 'pecho'],
     ancla: { punto: 'tobillo', lado: 1 }, salto: 14,
     a: { t: 55, ua: [5, 5], fa: [0, 0], th: [100, 100], sh: [-42, -42] },
     b: { t: 0, ua: [172, 172], fa: [176, 176], th: [0, 0], sh: [0, 0], ft: [40, 40] },
     pasos: ['Agáchate y apoya las manos en el piso.', 'Lanza los pies hacia atrás a posición de flexión.', 'Recoge los pies hacia las manos.', 'Salta con los brazos arriba y repite.'],
     errores: ['Dejar caer la cadera en la plancha.', 'Caer duro del salto.'],
     consejo: 'Para empezar, quita el salto y camina los pies hacia atrás en lugar de lanzarlos.',
+  },
+  {
+    id: 'sentadilla-salto', nombre: 'Sentadilla con salto', grupo: 'Cardio', nivel: 'Intermedio', equipo: [],
+    musculos: 'Cuádriceps, glúteos y cardio',
+    trabaja: ['cuadriceps', 'gluteos'],
+    salto: 16,
+    a: { t: 40, ua: [-35, -35], fa: [-20, -20], th: [88, 88], sh: [-28, -28] },
+    b: { t: 0, ua: [165, 165], fa: [172, 172], th: [0, 0], sh: [0, 0], ft: [35, 35] },
+    pasos: ['Baja a una sentadilla con los brazos atrás.', 'Salta con fuerza llevando los brazos hacia arriba.', 'Cae suave en las puntas y baja de nuevo a la sentadilla.', 'Repite sin pausas largas.'],
+    errores: ['Caer con las piernas rígidas.', 'Dejar que las rodillas se vayan hacia adentro al caer.'],
+    consejo: 'Cae "en silencio": si suenas fuerte al caer, amortigua más con las piernas.',
+  },
+  {
+    id: 'rodillas-arriba', nombre: 'Rodillas arriba', grupo: 'Cardio', nivel: 'Principiante', equipo: [],
+    musculos: 'Piernas, abdomen y cardio',
+    trabaja: ['cuadriceps', 'abdomen'],
+    ancla: { punto: 'cadera' },
+    a: { t: 0, ua: [40, -40], fa: [130, 40], th: [0, 88], sh: [0, 0], ft: [90, 70] },
+    b: { t: 0, ua: [-40, 40], fa: [40, 130], th: [88, 0], sh: [0, 0], ft: [70, 90] },
+    pasos: ['Párate derecho con los brazos doblados.', 'Sube una rodilla hasta la altura de la cadera.', 'Cambia rápido de pierna, como si corrieras en el puesto.', 'Mueve los brazos al ritmo de las piernas.'],
+    errores: ['Inclinarte hacia atrás.', 'Apoyar todo el pie con fuerza: mejor en las puntas.'],
+    consejo: 'Haz 30 segundos rápido y 30 de descanso: subes las pulsaciones en poco tiempo.',
+  },
+  {
+    id: 'zancada-lateral', nombre: 'Zancada lateral', grupo: 'Piernas y glúteos', nivel: 'Principiante', equipo: [],
+    musculos: 'Cuádriceps, glúteos y aductores',
+    trabaja: ['cuadriceps', 'gluteos'],
+    vista: 'frente', ancla: { punto: 'tobillo', lado: 0 },
+    a: { t: 0, ua: [12, 12], fa: [4, 4], th: [3, 3], sh: [3, 3] },
+    b: { t: 0, ua: [20, 20], fa: [-30, -30], th: [35, 50], sh: [35, 5] },
+    pasos: ['Párate con los pies juntos.', 'Da un paso largo hacia un lado.', 'Baja la cadera hacia atrás doblando la rodilla de ese lado; la otra pierna queda estirada.', 'Empuja para volver al centro y cambia de lado.'],
+    errores: ['Doblar la rodilla hacia adentro.', 'Levantar el talón de la pierna que se dobla.'],
+    consejo: 'Mantén las puntas de los pies mirando al frente.',
   },
 ];
 const GRUPOS_EJERCICIOS = ['Piernas y glúteos', 'Pecho', 'Espalda', 'Hombros', 'Brazos', 'Abdomen', 'Cardio'];

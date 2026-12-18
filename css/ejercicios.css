@@ -26,3 +26,14 @@
 .ej__detalle ol, .ej__detalle ul { margin: 6px 0 10px; padding-left: 20px; color: var(--gris-claro); display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
 .ej__detalle h3 { margin: 8px 0 0; font-size: 15px; color: #fff; }
 .ej__consejo { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(220, 38, 38, .1); border-left: 3px solid var(--rojo); color: var(--gris-claro); font-size: 15px; }
+.ej__muneco { position: relative; cursor: pointer; }
+.ej__muneco:focus-visible { outline: 2px solid var(--rojo); outline-offset: -2px; }
+.ej__pausa { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .2s; }
+.ej__pausa::before, .ej__pausa::after { content: ''; position: absolute; top: 9px; width: 4px; height: 12px; background: #fff; border-radius: 1px; }
+.ej__pausa::before { left: 10px; } .ej__pausa::after { left: 16px; }
+.ej__muneco:hover .ej__pausa { opacity: 1; }
+.ej__muneco.pausado .ej__pausa { opacity: 1; }
+.ej__muneco.pausado .ej__pausa::before { left: 11px; top: 8px; width: 0; height: 0; background: none; border-left: 11px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.ej__muneco.pausado .ej__pausa::after { display: none; }
+.ej__leyenda { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #A1A1AA; }
+.ej__leyenda i { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(#FDE047, #F59E0B); box-shadow: 0 0 6px #F59E0B; }
