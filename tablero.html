@@ -120,6 +120,19 @@
       </div>
 
       <!-- Escáner de platos con inteligencia artificial -->
+      <div class="panel" id="menu" hidden>
+        <div class="menu-cabeza"><h2>Arma tu menú</h2><span class="insignia" id="menu-pendiente">Pendiente</span></div>
+        <div class="menu-progreso" id="menu-progreso" hidden></div>
+        <div id="menu-cuerpo"></div>
+        <p class="texto-suave" id="menu-estado" aria-live="polite"></p>
+        <div class="acciones" id="menu-acciones" hidden>
+          <button type="button" id="menu-siguiente" class="boton boton--rojo escaner__boton">Siguiente</button>
+          <button type="button" id="menu-atras" class="boton--texto" hidden>Atrás</button>
+          <button type="button" id="menu-cancelar" class="boton--texto">Cancelar</button>
+        </div>
+        <button type="button" id="menu-cambiar" class="boton boton--borde escaner__boton">Armar mi menú</button>
+      </div>
+
       <div class="panel" id="escaner" hidden>
         <h2>Registrar mi comida</h2>
         <p class="texto-suave">Elige lo que comiste y cuántas porciones. Te mostramos una aproximación de tus calorías y macronutrientes.</p>
@@ -226,6 +239,7 @@
   <script src="js/reglas.js"></script>
   <script src="js/nube.js"></script>
   <script src="js/tablero.js"></script>
-  <script src="js/comidas.js?v=1"></script>
+  <script src="js/menu.js?v=1"></script>
+  <script src="js/comidas.js?v=2"></script>
 </body>
 </html>

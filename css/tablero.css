@@ -247,3 +247,26 @@
 .cifras-plato strong { color: #fff; font-size: 18px; }
 .cifras-plato span { color: var(--gris-medio); font-size: 12px; }
 @media (max-width: 420px) { .cifras-plato { grid-template-columns: repeat(2, 1fr); } }
+
+/* Arma tu menú */
+.menu-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.menu-cabeza h2 { margin: 0; }
+.menu-progreso { display: flex; gap: 6px; flex-wrap: wrap; }
+.menu-progreso__paso { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--borde); color: var(--gris-medio); }
+.menu-progreso__paso.activo { border-color: var(--rojo); color: #fff; background: var(--rojo); }
+.menu-progreso__paso.hecho { color: var(--gris-claro); border-color: var(--borde-fuerte); }
+.menu-opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.menu-opcion { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 14px; border: 2px solid var(--borde); background: var(--negro); color: var(--gris-claro); font: 600 14px var(--fuente-texto); cursor: pointer; text-align: center; transition: border-color .15s, transform .15s; }
+.menu-opcion:hover { border-color: var(--borde-fuerte); }
+.menu-opcion.activa { border-color: var(--rojo); color: #fff; background: rgba(220, 38, 38, .12); transform: scale(1.02); }
+.menu-opcion__icono { font-size: 30px; line-height: 1; }
+.menu-grupo { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.menu-grupo h4, .menu-platos h4 { margin: 0; font-size: 15px; color: #fff; }
+.menu-grupo h4 small { color: var(--gris-medio); font-weight: 400; }
+.menu-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-etiqueta { padding: 6px 12px; border-radius: 999px; background: var(--negro); border: 1px solid var(--borde-fuerte); font-size: 14px; }
+.menu-platos { border-top: 1px solid var(--borde); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.menu-platos ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+#menu-cambiar { align-self: flex-start; }
+@media (max-width: 420px) { .menu-opciones { grid-template-columns: repeat(2, 1fr); } }
+#menu-cambiar { background: none; cursor: pointer; font-family: var(--fuente-texto); font-size: 16px; }

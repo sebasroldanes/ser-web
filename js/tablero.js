@@ -138,6 +138,7 @@ function pintar() {
     celebrar(`${nuevas[0].icono} ¡Nueva insignia: ${nuevas[0].nombre}!`);
   }
 
+  if (window.pintarMenu) window.pintarMenu();
   if (window.pintarEscaner) window.pintarEscaner();
 }
 

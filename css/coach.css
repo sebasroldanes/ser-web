@@ -22,3 +22,4 @@
 .tabla-clientes tr.en-riesgo td:first-child { box-shadow: inset 3px 0 0 var(--rojo-claro); }
 .alerta { color: var(--rojo-claro); font-weight: 700; }
 .coach .nota { margin-top: 12px; }
+.menu-coach { color: var(--gris-claro) !important; margin-top: 4px; }

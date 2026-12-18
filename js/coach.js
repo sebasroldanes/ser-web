@@ -40,6 +40,9 @@
       pesoInicial: d.perfil ? d.perfil.pesoInicial : null,
       pesoActual: e.pesoActual,
       pesoMeta: d.perfil ? d.perfil.pesoMeta : null,
+      menu: d.perfil && d.perfil.menu && typeof nombreMenu === 'function'
+        ? ['proteinas', 'carbohidratos', 'grasas'].map((g) => (d.perfil.menu[g] || []).map((id) => nombreMenu(g, id)).join(', ')).join(' · ')
+        : '',
       ultimoReporte: reportes.length ? reportes[0].fecha : null,
       insignias: INSIGNIAS.filter((i) => e.insignias[i.id]).length,
     };
@@ -61,7 +64,7 @@
 
       $('coach-filas').innerHTML = lista.map((c) => `
         <tr class="${c.alerta ? 'en-riesgo' : ''}">
-          <td><strong>${esc(c.nombre)}</strong><small>${esc(c.email)}</small></td>
+          <td><strong>${esc(c.nombre)}</strong><small>${esc(c.email)}</small><small class="menu-coach">${c.menu ? '🍽️ ' + esc(c.menu) : 'Sin menú todavía'}</small></td>
           <td>${esc(c.nivel)}<small>${c.puntos.toLocaleString('es-CO')} puntos · ${c.insignias} insignias</small></td>
           <td>${c.racha} días</td>
           <td>${c.semana} %</td>

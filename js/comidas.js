@@ -22,12 +22,14 @@ const ALIMENTOS = {
     ['Clara de huevo', '1 unidad', 17, 4, 0, 0],
     ['Salchicha', '1 unidad', 130, 5, 1, 12],
     ['Proteína en polvo', '1 scoop (30 g)', 120, 24, 3, 2],
+    ['Pechuga de pavo', '1 palma (120 g)', 165, 35, 0, 2],
   ],
   'Carbohidratos': [
     ['Arroz blanco', '1 taza / 1 puño', 205, 4, 45, 0],
     ['Arroz integral', '1 taza / 1 puño', 215, 5, 45, 2],
     ['Arepa de maíz', '1 mediana', 160, 3, 32, 2],
     ['Pan tajado', '1 tajada', 70, 2, 13, 1],
+    ['Pan integral', '1 tajada', 70, 4, 12, 1],
     ['Papa cocida', '1 mediana', 130, 3, 30, 0],
     ['Yuca cocida', '1 trozo (100 g)', 160, 1, 38, 0],
     ['Plátano maduro asado', '½ unidad', 120, 1, 32, 0],
@@ -47,9 +49,14 @@ const ALIMENTOS = {
   'Grasas': [
     ['Aguacate', '¼ de unidad', 80, 1, 4, 7],
     ['Aceite', '1 cucharada / 1 pulgar', 120, 0, 0, 14],
+    ['Aceite de oliva', '1 cucharada / 1 pulgar', 120, 0, 0, 14],
     ['Mantequilla de maní', '1 cucharada / 1 pulgar', 95, 4, 3, 8],
     ['Maní o almendras', '1 puñado (28 g)', 165, 6, 6, 14],
     ['Queso campesino', '1 tajada (30 g)', 85, 6, 1, 6],
+    ['Nueces', '1 puñado (28 g)', 185, 4, 4, 18],
+    ['Yema de huevo', '1 unidad', 55, 3, 0, 5],
+    ['Coco rallado', '2 cucharadas (10 g)', 65, 1, 2, 6],
+    ['Chía o linaza', '1 cucharada', 60, 2, 5, 4],
   ],
   'Lácteos y bebidas': [
     ['Leche entera', '1 vaso (240 ml)', 150, 8, 12, 8],
@@ -84,7 +91,12 @@ const ALIMENTOS = {
   }));
   const sinTildes = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-  let categoria = Object.keys(ALIMENTOS)[0];
+  const FAVORITOS = 'Mis favoritos';
+  const favoritos = () => (typeof favoritosDelMenu === 'function' && typeof datos !== 'undefined' && datos.perfil)
+    ? favoritosDelMenu(datos.perfil.menu) : [];
+  const categorias = () => (favoritos().length ? [FAVORITOS] : []).concat(Object.keys(ALIMENTOS));
+  let categoria = null;
+  let categoriaManual = false;
   const plato = new Map(); // id -> porciones
 
   function sumar(lista) {
@@ -98,13 +110,17 @@ const ALIMENTOS = {
   /* ---------- Lista de alimentos ---------- */
   function pintarCategorias() {
     const busca = $('comida-buscar').value.trim();
-    $('comida-categorias').innerHTML = Object.keys(ALIMENTOS).map((c) =>
+    if (!categoriaManual || !categoria || !categorias().includes(categoria)) categoria = categorias()[0];
+    $('comida-categorias').innerHTML = categorias().map((c) =>
       `<button type="button" role="tab" class="chip${!busca && c === categoria ? ' chip--activo' : ''}" aria-selected="${!busca && c === categoria}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   }
 
   function pintarLista() {
     const busca = sinTildes($('comida-buscar').value.trim());
-    const lista = busca ? CATALOGO.filter((a) => sinTildes(a.nombre).includes(busca)) : CATALOGO.filter((a) => a.cat === categoria);
+    const favs = favoritos();
+    const lista = busca ? CATALOGO.filter((a) => sinTildes(a.nombre).includes(busca))
+      : categoria === FAVORITOS ? favs.map((n) => CATALOGO.find((a) => a.nombre === n)).filter(Boolean)
+      : CATALOGO.filter((a) => a.cat === categoria);
     $('comida-lista').innerHTML = lista.map((a) => {
       const n = plato.get(a.id) || 0;
       return `<li class="alimento${n ? ' alimento--elegido' : ''}">
@@ -152,6 +168,7 @@ const ALIMENTOS = {
     const disponible = !!(window.SERNube && usuario && datos.perfil);
     panel.hidden = !disponible;
     if (!disponible) return;
+    pintarCategorias(); pintarLista();
 
     const esHoy = diaSeleccionado === hoy();
     const fecha = deClave(diaSeleccionado).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -183,6 +200,7 @@ const ALIMENTOS = {
       const b = ev.target.closest('[data-cat]');
       if (!b) return;
       categoria = b.dataset.cat;
+      categoriaManual = true;
       $('comida-buscar').value = '';
       pintarCategorias(); pintarLista();
     });
