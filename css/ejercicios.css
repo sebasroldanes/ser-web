@@ -42,3 +42,4 @@
 .ej__leyenda { color: #52525B; font-weight: 600; }
 .ej__leyenda i { background: linear-gradient(135deg, #F87171, #B91C1C); box-shadow: none; border-radius: 3px; }
 .ej__pausa { background: rgba(24, 24, 27, .55); }
+.firma-ej { margin: 4px 0 0; font-size: 14px; color: var(--gris-medio); border-left: 3px solid var(--rojo); padding-left: 10px; }

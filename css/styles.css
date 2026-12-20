@@ -490,3 +490,12 @@ h1, h2, h3, p { margin: 0; }
 .plan--unico .boton { align-self: stretch; text-align: center; }
 .plan--unico .nota { margin: 0; text-align: center; }
 @media (max-width: 480px) { .plan--unico { padding: 28px 22px; } .plan--unico .plan__precio { font-size: 40px; } }
+
+/* Credenciales profesionales */
+.portada__credencial { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--gris-claro); border-left: 3px solid var(--rojo); padding-left: 10px; }
+.credenciales { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.credencial { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); }
+.credencial svg { flex: none; width: 34px; height: 34px; stroke: var(--rojo); }
+.credencial strong { display: block; color: #fff; font-size: 16px; }
+.credencial span { display: block; color: var(--gris-medio); font-size: 14px; }
+.plan__firma { margin: 0; font-size: 14px; color: var(--gris-medio); text-align: center; font-style: italic; }
