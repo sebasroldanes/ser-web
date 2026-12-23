@@ -7,6 +7,9 @@
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CLAVE = 'ser-academia-v1';
   const PUNTOS_LECCION = 20, PUNTOS_PERFECTO = 10;
+  const LIBRES = 2; // las primeras lecciones no piden cuenta
+  const N = window.SERNube || null;
+  let usuario = null, pendiente = null;
   const TODAS = ACADEMIA.flatMap((m) => m.lecciones.map((l) => Object.assign({ modulo: m.id }, l)));
 
   let estado = { hechas: {}, puntos: 0 };
@@ -66,6 +69,7 @@
   function abrir(id) {
     const i = indice(id);
     if (i < 0 || !desbloqueada(i)) return;
+    if (i >= LIBRES && N && !usuario) { pedirCuenta(id); return; }
     actual = TODAS[i]; respuestas = [];
     const l = actual;
     $('ac-leccion').innerHTML = `
@@ -134,6 +138,35 @@
     $('ac-al-camino').addEventListener('click', volver);
   }
 
+  /* Registro: desde la lección 3 se necesita una cuenta gratis */
+  function pedirCuenta(id) {
+    pendiente = id;
+    const l = TODAS[indice(id)];
+    $('ac-leccion').innerHTML = `
+      <div class="registro-ac">
+        <div class="registro-ac__icono" aria-hidden="true">🔓</div>
+        <p class="etiqueta">Siguiente: ${esc(l.titulo)}</p>
+        <h1 class="titulo">Crea tu cuenta gratis para seguir</h1>
+        <p class="texto-suave">Ya terminaste las lecciones de prueba. Con tu cuenta <span class="marca">SER</span> desbloqueas toda la academia y además:</p>
+        <ul class="registro-ac__lista">
+          <li>Desbloqueas todas las lecciones y los módulos nuevos que vayan saliendo.</li>
+          <li>Tienes acceso a Mi tablero: rachas, niveles, premios y registro de comidas.</li>
+          <li>Tu tablero queda guardado en tu cuenta y lo ves desde cualquier celular o computador.</li>
+        </ul>
+        <button type="button" class="boton boton--rojo registro-ac__google" id="ac-google">Continuar con Google</button>
+        <a class="boton boton--borde" href="tablero.html?volver=academia#${esc(id)}">Entrar o crear cuenta con correo</a>
+        <p class="texto-suave registro-ac__nota" id="ac-registro-estado" aria-live="polite">Es gratis y toma menos de un minuto.</p>
+      </div>`;
+    $('mapa').hidden = true; $('leccion').hidden = false;
+    history.replaceState(null, '', `#${id}`);
+    window.scrollTo({ top: 0 });
+    $('ac-google').addEventListener('click', async () => {
+      $('ac-registro-estado').textContent = 'Abriendo Google…';
+      try { await N.entrarConGoogle(); }
+      catch (e) { $('ac-registro-estado').textContent = 'No se pudo entrar con Google. Intenta de nuevo o usa tu correo.'; }
+    });
+  }
+
   function volver() {
     $('leccion').hidden = true; $('mapa').hidden = false;
     history.replaceState(null, '', location.pathname);
@@ -144,6 +177,14 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     pintarMapa();
+    if (N) {
+      N.alCambiarUsuario((u) => {
+        usuario = u;
+        const cuenta = $('ac-cuenta');
+        if (cuenta) cuenta.textContent = u ? `Sesión iniciada: ${u.email || 'tu cuenta'}` : `Las primeras ${LIBRES} lecciones son libres; luego necesitas una cuenta gratis.`;
+        if (u && pendiente) { const id = pendiente; pendiente = null; abrir(id); }
+      });
+    }
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-leccion]');
       if (b && !b.disabled) abrir(b.dataset.leccion);

@@ -280,6 +280,11 @@ function configurarCuentas() {
 
   N.alCambiarUsuario(async (u) => {
     usuario = u;
+    /* Si vino desde la Academia para registrarse, vuelve a su lección */
+    if (u && new URLSearchParams(location.search).get('volver') === 'academia') {
+      location.href = 'academia.html' + (location.hash || '');
+      return;
+    }
     if (!u) { datos = cargar(); pintar(); return; }
     estadoNube('Cargando tu progreso…');
     try {

@@ -67,3 +67,9 @@ button.boton { font-family: var(--fuente-texto); font-size: 16px; cursor: pointe
 button.boton--borde, a.boton--borde { background: none; color: #fff; border: 1px solid #52525B; }
 .nodo-ac__globo { top: -34px; }
 .volver-ac { background: none; border: none; color: var(--gris-claro); font: 600 15px var(--fuente-texto); cursor: pointer; padding: 6px 0; }
+.cuenta-ac { font-size: 14px; margin: 0; }
+.registro-ac { text-align: center; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.registro-ac__icono { font-size: 54px; }
+.registro-ac__lista { text-align: left; color: var(--gris-claro); display: flex; flex-direction: column; gap: 8px; padding-left: 20px; margin: 6px 0 12px; }
+.registro-ac .boton { width: 100%; max-width: 360px; text-align: center; }
+.registro-ac__nota { font-size: 14px; }
