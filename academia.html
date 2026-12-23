@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academia SER | Lecciones de nutrición y entrenamiento basadas en ciencia</title>
+  <meta name="description" content="Academia SER: lecciones cortas basadas en ciencia sobre déficit y superávit calórico, proteínas, carbohidratos, grasas, fuerza, hipertrofia y los mejores ejercicios. Con quiz y puntos.">
+  <meta name="theme-color" content="#0E0E10">
+  <meta property="og:title" content="Academia SER">
+  <meta property="og:description" content="Aprende nutrición y entrenamiento con ciencia, en lecciones de 3 minutos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/academia.css?v=2">
+  <script src="js/config.js"></script>
+</head>
+<body>
+  <header class="contenedor cabecera">
+    <a href="index.html" class="logo" aria-label="SER, volver al inicio"><img src="img/logo-ser.png" alt="SER" width="640" height="256"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="ejercicios.html">Ejercicios</a>
+      <a href="tablero.html">Mi tablero</a>
+      <a href="index.html#valoracion" class="boton boton--rojo">Valoración gratuita</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seccion" id="mapa">
+      <div class="contenedor academia">
+        <div class="encabezado">
+          <p class="etiqueta">Academia <span class="marca">SER</span></p>
+          <h1 class="titulo">Aprende a entrenar y comer con ciencia</h1>
+          <p class="texto-suave">Lecciones de 3 a 4 minutos con un quiz al final. Completa cada una para desbloquear la siguiente y sumar puntos.</p>
+          <p class="firma-ac">Contenido escrito con fuentes científicas y revisado por Sebastián Roldán Espinosa, Profesional en Deporte.</p>
+        </div>
+        <div class="progreso-ac" aria-live="polite">
+          <div><strong id="ac-hechas">0</strong><span>lecciones</span></div>
+          <div><strong id="ac-puntos">0</strong><span>puntos</span></div>
+          <div class="progreso-ac__barra"><i id="ac-barra"></i></div>
+        </div>
+        <div id="ac-modulos"></div>
+      </div>
+    </section>
+
+    <section class="seccion leccion-vista" id="leccion" hidden>
+      <div class="contenedor leccion">
+        <button type="button" class="boton--texto volver-ac" id="ac-volver">← Volver al camino</button>
+        <div id="ac-leccion"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© <span id="anio">2026</span> <span class="marca">SER</span> · Sebastián Roldán Espinosa · Todos los derechos reservados.</p>
+      <p class="texto-suave">Contenido educativo. No reemplaza la consulta con un profesional de la salud.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/academia-datos.js?v=1"></script>
+  <script src="js/academia.js?v=1"></script>
+</body>
+</html>

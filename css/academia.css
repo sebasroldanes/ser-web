@@ -1,0 +1,69 @@
+/* SER — Academia */
+.firma-ac { margin: 4px 0 0; font-size: 14px; color: var(--gris-medio); border-left: 3px solid var(--rojo); padding-left: 10px; }
+.progreso-ac { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 18px; margin: 18px 0 8px; padding: 14px 18px; border-radius: 16px; background: #141417; border: 1px solid #27272A; }
+.progreso-ac strong { display: block; font-family: var(--fuente-titulos); font-size: 24px; color: #fff; }
+.progreso-ac span { font-size: 13px; color: var(--gris-medio); }
+.progreso-ac__barra { height: 10px; border-radius: 999px; background: #27272A; overflow: hidden; }
+.progreso-ac__barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #DC2626, #F87171); border-radius: 999px; transition: width .4s; }
+
+.modulo-ac { margin-top: 34px; }
+.modulo-ac h2 { margin: 0 0 4px; font-family: var(--fuente-titulos); font-size: 22px; color: #fff; }
+.camino-ac { list-style: none; margin: 18px auto 0; padding: 0; max-width: 460px; display: flex; flex-direction: column; gap: 10px; }
+.paso-ac { position: relative; display: flex; align-items: center; gap: 16px; }
+.paso-ac--izq { padding-right: 22%; }
+.paso-ac--der { padding-left: 22%; }
+.nodo-ac { flex: none; width: 74px; height: 74px; border-radius: 22px; border: none; cursor: pointer; display: grid; place-items: center; font-size: 30px; transform: rotate(45deg); transition: transform .15s; }
+.nodo-ac__icono { transform: rotate(-45deg); }
+.nodo-ac--hecha { background: linear-gradient(135deg, #22C55E, #15803D); color: #fff; box-shadow: 0 6px 0 #14532D; font-weight: 800; }
+.nodo-ac--actual { background: linear-gradient(135deg, #F87171, #DC2626); box-shadow: 0 6px 0 #7F1D1D, 0 0 0 6px rgba(220,38,38,.25), 0 0 28px rgba(220,38,38,.55); animation: latido 1.8s ease-in-out infinite; }
+.nodo-ac--abierta { background: #3F3F46; box-shadow: 0 6px 0 #27272A; }
+.nodo-ac--bloqueada { background: #1F1F23; box-shadow: 0 6px 0 #131316; cursor: not-allowed; opacity: .7; font-size: 22px; }
+.nodo-ac:not(:disabled):hover { transform: rotate(45deg) translateY(-2px); }
+.nodo-ac:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@keyframes latido { 50% { box-shadow: 0 6px 0 #7F1D1D, 0 0 0 10px rgba(220,38,38,.15), 0 0 36px rgba(220,38,38,.7); } }
+@media (prefers-reduced-motion: reduce) { .nodo-ac--actual { animation: none; } }
+.nodo-ac__globo { position: absolute; top: -30px; left: 0; background: #fff; color: #111; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px; }
+.paso-ac--der .nodo-ac__globo { left: 22%; }
+.nodo-ac__texto strong { display: block; color: #fff; font-size: 16px; }
+.nodo-ac__texto small { color: var(--gris-medio); font-size: 13px; }
+
+.leccion { max-width: 720px; }
+.volver-ac { margin-bottom: 12px; }
+.leccion__titulo { margin-bottom: 4px; }
+.bloque-ac { margin: 18px 0; }
+.bloque-ac h3 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+.bloque-ac p, .bloque-ac li { color: var(--gris-claro); font-size: 17px; line-height: 1.65; }
+.bloque-ac ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.bloque-ac--ejemplo, .bloque-ac--clave, .bloque-ac--ciencia { padding: 14px 16px; border-radius: 14px; }
+.bloque-ac--ejemplo { background: #141417; border: 1px dashed #3F3F46; }
+.bloque-ac--clave { background: rgba(220,38,38,.1); border-left: 4px solid var(--rojo); }
+.bloque-ac--ciencia { background: #0F1A2A; border: 1px solid #1E3A5F; }
+.bloque-ac--ciencia a { color: #93C5FD; font-size: 14px; }
+.bloque-ac__tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; margin-bottom: 4px; }
+.bloque-ac p { margin: 0; }
+.fuentes-ac { margin: 18px 0; color: var(--gris-claro); }
+.fuentes-ac summary { cursor: pointer; font-weight: 700; color: #fff; }
+.fuentes-ac a { color: #93C5FD; }
+
+.quiz-ac { margin-top: 30px; padding: 20px; border-radius: 18px; background: #141417; border: 1px solid #27272A; }
+.quiz-ac h2 { margin: 0 0 6px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--rojo-claro, #F87171); }
+.quiz-ac__p { font-size: 19px; color: #fff; font-weight: 700; margin: 0 0 14px; }
+.quiz-ac__opciones { display: flex; flex-direction: column; gap: 10px; }
+.opcion-ac { text-align: left; padding: 14px 16px; border-radius: 12px; border: 2px solid #3F3F46; background: #0A0A0B; color: #fff; font: 600 16px var(--fuente-texto); cursor: pointer; }
+.opcion-ac:not(:disabled):hover { border-color: #71717A; }
+.opcion-ac.correcta { border-color: #22C55E; background: rgba(34,197,94,.15); }
+.opcion-ac.incorrecta { border-color: #EF4444; background: rgba(239,68,68,.15); }
+.quiz-ac__feedback p { margin: 14px 0; color: var(--gris-claro); font-size: 16px; }
+.quiz-ac__feedback .ok strong { color: #4ADE80; }
+.quiz-ac__feedback .mal strong { color: #F87171; }
+.fin-ac { text-align: center; }
+.fin-ac__icono { font-size: 56px; }
+.fin-ac h2 { font-size: 22px; color: #fff; text-transform: none; letter-spacing: 0; }
+.fin-ac .acciones { display: flex; flex-direction: column; gap: 10px; align-items: center; margin: 16px 0; }
+.fin-ac a { color: #F87171; }
+@media (max-width: 480px) { .paso-ac--izq { padding-right: 8%; } .paso-ac--der { padding-left: 14%; } .nodo-ac { width: 64px; height: 64px; font-size: 26px; } }
+.camino-ac { gap: 40px; margin-top: 44px; }
+button.boton { font-family: var(--fuente-texto); font-size: 16px; cursor: pointer; }
+button.boton--borde, a.boton--borde { background: none; color: #fff; border: 1px solid #52525B; }
+.nodo-ac__globo { top: -34px; }
+.volver-ac { background: none; border: none; color: var(--gris-claro); font: 600 15px var(--fuente-texto); cursor: pointer; padding: 6px 0; }
